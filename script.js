@@ -1,460 +1,709 @@
-/*
- * JavaScript for Akash Banerjee’s portfolio site.
- *
- * This script uses an IntersectionObserver to detect when elements with
- * the `fade-in` class enter the viewport and applies a `visible` class
- * that triggers CSS transitions defined in styles.css. It also exposes
- * a helper function for smooth scrolling to anchor targets.
- */
+const menu = document.querySelector(".menu-toggle");
+const header = document.querySelector(".navbar");
+const mobile = window.matchMedia("(max-width: 55em)");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-let panels = [];
-let viewportHeight;
-let currentIndex = 0;
-
-function updateViewportHeight() {
-  // Use the innerHeight at load time to avoid changes when the address bar
-  // hides on mobile, which can cause jumpy scrolling.
-  viewportHeight = window.innerHeight;
+function closeMenu() {
+  menu.setAttribute("aria-expanded", "false");
 }
 
-function initAmbientBackground(canvas) {
-  const context = canvas.getContext("2d", { alpha: true });
-  if (!context) return;
-
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const palette = [
-    [70, 145, 255],
-    [70, 205, 190],
-    [155, 120, 245],
-    [255, 170, 125],
-    [75, 185, 230],
-    [235, 200, 115],
-  ];
-  const fields = [
-    { x: 0.08, y: 0.18, radius: 0.43, xWave: 0.10, yWave: 0.07, speed: 0.055, phase: 0.2 },
-    { x: 0.86, y: 0.14, radius: 0.37, xWave: 0.08, yWave: 0.09, speed: 0.046, phase: 1.8 },
-    { x: 0.82, y: 0.82, radius: 0.41, xWave: 0.10, yWave: 0.06, speed: 0.041, phase: 3.4 },
-    { x: 0.14, y: 0.84, radius: 0.35, xWave: 0.07, yWave: 0.09, speed: 0.050, phase: 4.7 },
-    { x: 0.52, y: 0.48, radius: 0.32, xWave: 0.12, yWave: 0.10, speed: 0.035, phase: 2.6 },
-    { x: 0.55, y: 1.02, radius: 0.29, xWave: 0.09, yWave: 0.05, speed: 0.043, phase: 5.5 },
-  ];
-
-  let width = 0;
-  let height = 0;
-  let animationFrame = null;
-  let lastFrame = 0;
-  let previousPointer = null;
-  const motion = {
-    x: 0.5,
-    y: 0.5,
-    targetX: 0.5,
-    targetY: 0.5,
-    strength: 0,
-    targetStrength: 0,
-    scroll: 0,
-    lastScrollY: window.scrollY,
-  };
-
-  const draw = (timestamp = 0) => {
-    context.clearRect(0, 0, width, height);
-    const time = timestamp / 1000;
-    const compact = width < 700;
-    const activeFields = compact ? fields.slice(0, 4) : fields;
-    const scale = Math.max(width, height);
-
-    motion.x += (motion.targetX - motion.x) * 0.075;
-    motion.y += (motion.targetY - motion.y) * 0.075;
-    motion.strength += (motion.targetStrength - motion.strength) * 0.12;
-    motion.targetStrength *= 0.94;
-    motion.scroll *= 0.9;
-
-    activeFields.forEach((field, index) => {
-      let x =
-        (field.x + Math.sin(time * field.speed + field.phase) * field.xWave) *
-        width;
-      let y =
-        (field.y + Math.cos(time * field.speed * 0.85 + field.phase) * field.yWave) *
-        height;
-      const radius = field.radius * scale * (compact ? 0.9 : 1);
-      const [red, green, blue] = palette[index];
-
-      x += Math.sin(field.phase + time * 0.12) * motion.scroll * width * 0.035;
-      y += Math.cos(field.phase + time * 0.1) * motion.scroll * height * 0.065;
-
-      const pointerX = motion.x * width;
-      const pointerY = motion.y * height;
-      const deltaX = x - pointerX;
-      const deltaY = y - pointerY;
-      const distance = Math.hypot(deltaX, deltaY) || 1;
-      const influenceRadius = scale * 0.58;
-      if (distance < influenceRadius) {
-        const influence =
-          (1 - distance / influenceRadius) * motion.strength * scale * 0.065;
-        x += (deltaX / distance) * influence;
-        y += (deltaY / distance) * influence;
-      }
-
-      const gradient = context.createRadialGradient(x, y, 0, x, y, radius);
-
-      gradient.addColorStop(0, `rgba(${red}, ${green}, ${blue}, 0.18)`);
-      gradient.addColorStop(0.52, `rgba(${red}, ${green}, ${blue}, 0.08)`);
-      gradient.addColorStop(1, `rgba(${red}, ${green}, ${blue}, 0)`);
-      context.fillStyle = gradient;
-      context.fillRect(0, 0, width, height);
-    });
-
-    if (motion.strength > 0.01) {
-      const pointerX = motion.x * width;
-      const pointerY = motion.y * height;
-      const radius = Math.min(scale * 0.24, compact ? 190 : 280);
-      const glow = context.createRadialGradient(
-        pointerX,
-        pointerY,
-        0,
-        pointerX,
-        pointerY,
-        radius,
-      );
-      const alpha = Math.min(0.09, motion.strength * 0.12);
-      glow.addColorStop(0, `rgba(95, 175, 255, ${alpha})`);
-      glow.addColorStop(0.6, `rgba(125, 150, 245, ${alpha * 0.38})`);
-      glow.addColorStop(1, "rgba(125, 150, 245, 0)");
-      context.fillStyle = glow;
-      context.fillRect(0, 0, width, height);
-    }
-  };
-
-  const frame = (timestamp) => {
-    animationFrame = null;
-    const frameInterval = width < 700 ? 1000 / 24 : 1000 / 30;
-    if (timestamp - lastFrame >= frameInterval) {
-      draw(timestamp);
-      lastFrame = timestamp;
-    }
-    if (!document.hidden && !reducedMotion.matches) {
-      animationFrame = window.requestAnimationFrame(frame);
-    }
-  };
-
-  const start = () => {
-    if (animationFrame !== null) return;
-    if (reducedMotion.matches || document.hidden) {
-      draw(0);
-      return;
-    }
-    animationFrame = window.requestAnimationFrame(frame);
-  };
-
-  const stop = () => {
-    if (animationFrame !== null) {
-      window.cancelAnimationFrame(animationFrame);
-      animationFrame = null;
-    }
-  };
-
-  const resize = () => {
-    width = window.innerWidth;
-    height = window.innerHeight;
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, width < 700 ? 1.25 : 1.5);
-    canvas.width = Math.round(width * pixelRatio);
-    canvas.height = Math.round(height * pixelRatio);
-    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-    draw(performance.now());
-  };
-
-  const handlePointerMove = (event) => {
-    const x = event.clientX / Math.max(width, 1);
-    const y = event.clientY / Math.max(height, 1);
-    let speed = 0;
-    if (previousPointer) {
-      speed = Math.hypot(x - previousPointer.x, y - previousPointer.y);
-    }
-    previousPointer = { x, y };
-    motion.targetX = x;
-    motion.targetY = y;
-    const baseStrength = event.pointerType === "touch" ? 0.42 : 0.16;
-    motion.targetStrength = Math.max(
-      motion.targetStrength,
-      Math.min(0.62, baseStrength + speed * 5),
-    );
-  };
-
-  const handlePointerDown = (event) => {
-    motion.targetX = event.clientX / Math.max(width, 1);
-    motion.targetY = event.clientY / Math.max(height, 1);
-    motion.targetStrength = 0.72;
-  };
-
-  const handleScroll = () => {
-    const currentScrollY = window.scrollY;
-    const delta = currentScrollY - motion.lastScrollY;
-    motion.lastScrollY = currentScrollY;
-    motion.scroll = Math.max(
-      -1,
-      Math.min(1, motion.scroll + delta / Math.max(height * 0.32, 1)),
-    );
-  };
-
-  window.addEventListener("resize", resize, { passive: true });
-  window.addEventListener("pointermove", handlePointerMove, { passive: true });
-  window.addEventListener("pointerdown", handlePointerDown, { passive: true });
-  window.addEventListener("scroll", handleScroll, { passive: true });
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) stop();
-    else start();
-  });
-  const handleMotionPreference = () => {
-    stop();
-    start();
-  };
-  if (reducedMotion.addEventListener) {
-    reducedMotion.addEventListener("change", handleMotionPreference);
-  } else {
-    reducedMotion.addListener(handleMotionPreference);
-  }
-
-  resize();
-  start();
+function updateMenu() {
+  closeMenu();
+  menu.hidden = !mobile.matches;
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  const fluidCanvas = document.getElementById("fluid-canvas");
-  if (fluidCanvas) initAmbientBackground(fluidCanvas);
-
-  panels = Array.from(document.querySelectorAll(".sections > .panel"));
-
-  updateViewportHeight();
-
-  let downArrow;
-  const createDownArrow = () => {
-    const arrowSvg =
-      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>';
-
-    downArrow = document.createElement("a");
-    downArrow.className = "down-arrow";
-    downArrow.setAttribute("aria-label", "Next section");
-    downArrow.innerHTML = arrowSvg;
-    downArrow.addEventListener("click", (e) => {
-      e.preventDefault();
-      const nextIndex = Math.min(currentIndex + 1, panels.length - 1);
-      const nextId = panels[nextIndex].id;
-      window.scrollToSection(nextId);
-    });
-    document.body.appendChild(downArrow);
-  };
-
-  const updateDownArrow = () => {
-    if (currentIndex >= panels.length - 1) {
-      downArrow.style.display = "none";
-    } else {
-      const nextId = panels[currentIndex + 1].id;
-      downArrow.href = `#${nextId}`;
-      downArrow.style.display = "flex";
-    }
-  };
-
-  let interactionTimeout;
-  const hideArrow = () => {
-    if (downArrow) {
-      downArrow.classList.add("hidden");
-    }
-  };
-  const showArrow = () => {
-    if (downArrow && downArrow.style.display !== "none") {
-      downArrow.classList.remove("hidden");
-    }
-  };
-  const scheduleArrowShow = () => {
-    clearTimeout(interactionTimeout);
-    interactionTimeout = setTimeout(showArrow, 3000);
-  };
-  const handleInteraction = (e) => {
-    if (downArrow && (e.target === downArrow || downArrow.contains(e.target))) {
-      return;
-    }
-    hideArrow();
-    scheduleArrowShow();
-  };
-
-  const setBodyHeight = () => {
-    document.body.style.height = `${panels.length * viewportHeight}px`;
-  };
-
-  setBodyHeight();
-  createDownArrow();
-  updateDownArrow();
-
-  ["scroll", "keydown", "touchstart"].forEach((evt) =>
-    window.addEventListener(evt, handleInteraction, { passive: true })
-  );
-
-  const observer = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          obs.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.1 },
-  );
-
-  document.querySelectorAll(".fade-in").forEach((el) => observer.observe(el));
-
-  const CROSSFADE_DISTANCE = 0.25; // amount of scroll to transition between sections
-  const isTouch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
-  const FOCUS_PADDING = isTouch ? 0.08 : 0.2; // rubberband zone
-  let autoScrolling = false;
-  let scrollTimeout;
-  let formFocusActive = false;
-  let focusedPanel = null;
-
-  panels.forEach((panel) => {
-    panel.addEventListener(
-      "wheel",
-      (e) => {
-        const atTop = panel.scrollTop === 0;
-        const atBottom =
-          panel.scrollHeight - panel.scrollTop <= panel.clientHeight + 1;
-        if ((e.deltaY < 0 && atTop) || (e.deltaY > 0 && atBottom)) {
-          e.preventDefault();
-          window.scrollBy({ top: e.deltaY });
-        }
-      },
-      { passive: false },
-    );
-
-    let startY = 0;
-    panel.addEventListener("touchstart", (e) => {
-      startY = e.touches[0].clientY;
-    });
-    panel.addEventListener(
-      "touchmove",
-      (e) => {
-        const deltaY = startY - e.touches[0].clientY;
-        const atTop = panel.scrollTop === 0;
-        const atBottom =
-          panel.scrollHeight - panel.scrollTop <= panel.clientHeight + 1;
-        if ((deltaY < 0 && atTop) || (deltaY > 0 && atBottom)) {
-          window.scrollBy({ top: deltaY });
-          e.preventDefault();
-        }
-      },
-      { passive: false },
-    );
-  });
-
-  const updatePanels = () => {
-    const maxScroll = (panels.length - 1) * viewportHeight;
-    const scrollPos = Math.min(Math.max(window.scrollY, 0), maxScroll);
-    const pos = scrollPos / viewportHeight;
-
-    // When a form input is focused on mobile, disable transform on its panel
-    if (formFocusActive && focusedPanel) {
-      panels.forEach((panel) => {
-        if (panel === focusedPanel) {
-          panel.style.opacity = 1;
-          panel.style.transform = "none";
-          panel.style.pointerEvents = "auto";
-          panel.style.zIndex = 100;
-        } else {
-          panel.style.opacity = 0; // fully hide other panels while focusing inputs
-          panel.style.transform = "scale(0.98)";
-          panel.style.pointerEvents = "none";
-          panel.style.zIndex = 1;
-        }
-      });
-      return;
-    }
-
-    panels.forEach((panel, i) => {
-      const diff = i - pos;
-      const absDiff = Math.abs(diff);
-      const offset = Math.max(absDiff - FOCUS_PADDING, 0);
-      const clamped = Math.min(offset / CROSSFADE_DISTANCE, 1);
-      const opacity = 1 - clamped;
-      const scale = 1 - clamped * 0.05;
-      panel.style.opacity = opacity;
-      panel.style.transform = `scale(${scale})`;
-      panel.style.pointerEvents = opacity > 0.1 ? "auto" : "none";
-      panel.style.zIndex = Math.round(opacity * 100);
-    });
-
-  };
-
-
-  const onScroll = () => {
-    updatePanels();
-    // Do not snap panels while typing in a form field
-    if (formFocusActive) return;
-    clearTimeout(scrollTimeout);
-    if (!autoScrolling) {
-      scrollTimeout = setTimeout(() => {
-        const rawIndex = Math.round(window.scrollY / viewportHeight);
-        const maxIndex = panels.length - 1;
-        const targetIndex = Math.max(0, Math.min(rawIndex, maxIndex));
-        if (Math.abs(targetIndex - currentIndex) > 1) {
-          currentIndex += Math.sign(targetIndex - currentIndex);
-        } else {
-          currentIndex = targetIndex;
-        }
-        updateDownArrow();
-        autoScrolling = true;
-        window.scrollTo({
-          top: currentIndex * viewportHeight,
-          behavior: "smooth",
-        });
-        setTimeout(() => {
-          autoScrolling = false;
-        }, 400);
-      }, 80);
-    }
-  };
-
-  window.addEventListener("scroll", onScroll);
-  window.addEventListener("resize", () => {
-    updateViewportHeight();
-    setBodyHeight();
-    updatePanels();
-  });
-  updatePanels();
-  window.scrollToSection = (id) => {
-    const index = panels.findIndex((p) => p.id === id);
-    if (index !== -1) {
-      const clamped = Math.max(0, Math.min(index, panels.length - 1));
-      currentIndex = clamped;
-      updateDownArrow();
-      window.history.replaceState(null, "", `#${id}`);
-      window.scrollTo({ top: clamped * viewportHeight, behavior: "smooth" });
-    }
-  };
-
-  const initialPanelId = window.location.hash.slice(1);
-  const initialPanelIndex = panels.findIndex((panel) => panel.id === initialPanelId);
-  if (initialPanelIndex >= 0) {
-    currentIndex = initialPanelIndex;
-    updateDownArrow();
-    window.scrollTo({ top: currentIndex * viewportHeight });
-    updatePanels();
-  }
-
-  // Reduce mobile input issues: track focus and disable transforms/snapping
-  const isFormControl = (el) =>
-    el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT");
-  const updateFocusState = () => {
-    const ae = document.activeElement;
-    if (isFormControl(ae)) {
-      formFocusActive = true;
-      focusedPanel = ae.closest(".panel") || null;
-    } else {
-      formFocusActive = false;
-      focusedPanel = null;
-    }
-    updatePanels();
-  };
-  document.addEventListener("focusin", updateFocusState, true);
-  document.addEventListener("focusout", updateFocusState, true);
-
-  // No special key handling required for the new background
+updateMenu();
+mobile.addEventListener("change", updateMenu);
+menu.addEventListener("click", () => {
+  menu.setAttribute("aria-expanded", menu.getAttribute("aria-expanded") !== "true");
 });
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  if (menu.getAttribute("aria-expanded") === "true") {
+    closeMenu();
+    menu.focus();
+    return;
+  }
+  const sources = event.target.closest("details.sources[open]");
+  if (sources) {
+    sources.open = false;
+    sources.querySelector("summary").focus();
+  }
+});
+document.addEventListener("focusin", (event) => {
+  if (!event.target.closest(".menu-toggle, #navigation")) closeMenu();
+});
+
+// Keep the existing theme links shareable. Without JavaScript, show all projects.
+const themes = document.querySelector(".themes");
+const projects = document.querySelectorAll(".project-card");
+const projectCount = document.querySelector(".project-count");
+
+function filterProjects() {
+  // Back to the unfiltered URL, or a link straight to a project, restores All.
+  const hash = location.hash;
+  const directProject = document.getElementById(hash.slice(1))?.closest(".project-card");
+  const filter = !hash || directProject ? "#projects" : hash;
+  const active = [...themes.querySelectorAll("a")].find(link => link.hash === filter);
+  if (!active) return;
+  let count = 0;
+  for (const project of projects) {
+    project.hidden = !!active.id && project.dataset.theme !== active.id;
+    if (!project.hidden) count++;
+  }
+  themes.querySelector("[aria-current]")?.removeAttribute("aria-current");
+  active.setAttribute("aria-current", "true");
+  projectCount.textContent = count + " projects shown";
+}
+
+themes.hidden = false;
+window.addEventListener("hashchange", filterProjects);
+filterProjects();
+
+// Bring newly opened links into view when the disclosure is near the bottom.
+document.querySelectorAll(".sources").forEach((sources) => {
+  sources.addEventListener("toggle", () => {
+    if (!sources.open) return;
+    const { top, bottom } = sources.getBoundingClientRect();
+    if (top < innerHeight && top >= header.offsetHeight && bottom > innerHeight) {
+      sources.scrollIntoView({ block: "nearest", behavior: reducedMotion.matches ? "instant" : "smooth" });
+    }
+  });
+});
+
+// The link opens the original photo directly if native dialogs are unavailable.
+const simba = document.querySelector("#simba");
+const photo = document.querySelector("#simba-photo");
+if (photo.showModal) {
+  simba.setAttribute("aria-haspopup", "dialog");
+  simba.setAttribute("aria-controls", photo.id);
+  simba.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    photo.showModal();
+  });
+  photo.querySelector("button").addEventListener("click", () => photo.close());
+}
+
+// Leave regular anchors, keyboard focus and browser history to the browser.
+// Smooth short trips only. Long jumps land directly with a gentle reveal.
+document.addEventListener("click", (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!event.target.closest(".menu-toggle")) closeMenu();
+  if (!link || reducedMotion.matches || event.defaultPrevented ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+  const target = document.getElementById(link.hash.slice(1));
+  if (!target) return;
+  const distance = target.getBoundingClientRect().top - header.offsetHeight;
+  document.documentElement.classList.toggle("nearby", Math.abs(distance) <= window.innerHeight * 1.2);
+});
+
+// Match the nearest copy of each point in the repeating SVG pattern.
+const pattern = document.getElementById("dots");
+const points = [...pattern.children].map((dot) => [dot.cx.baseVal.value, dot.cy.baseVal.value]);
+const tileWidth = pattern.width.baseVal.value;
+const tileHeight = pattern.height.baseVal.value;
+const content = document.querySelectorAll(".navbar, .intro, .profile-photo, main > section:not(.hero), .footer");
+const canHover = window.matchMedia("(hover: hover) and (pointer: fine) and (forced-colors: none)");
+const ripples = document.querySelector(".ripples");
+let nextRippleAt = 0;
+
+function clearBackground() {
+  if (ripples.childElementCount) ripples.replaceChildren();
+}
+
+// Keep the decoration in the gutters and gaps, away from text and controls.
+function occupiedSpace() {
+  return Array.from(content, (element) => element.getBoundingClientRect());
+}
+
+function fits(blocks, left, top, width, height) {
+  return left >= 0 && top >= 0 && left + width <= innerWidth && top + height <= innerHeight &&
+    !blocks.some(box => left < box.right + 8 && left + width > box.left - 8 &&
+      top < box.bottom + 8 && top + height > box.top - 8);
+}
+
+function ripple(blocks, x, y, delay) {
+  const id = `pulse-${x}-${y}`;
+  if (document.getElementById(id) || !fits(blocks, x - 9, y - 9, 18, 18)) return;
+  const ring = document.createElementNS(pattern.namespaceURI, "circle");
+  ring.id = id;
+  ring.setAttribute("cx", x);
+  ring.setAttribute("cy", y);
+  ring.setAttribute("r", 9);
+  ring.style.animationDelay = delay + "ms";
+  ripples.append(ring);
+}
+
+ripples.addEventListener("animationend", event => event.target.remove());
+
+function openingRipple() {
+  if (reducedMotion.matches || !canHover.matches) return;
+  const blocks = occupiedSpace();
+  for (const [x, y] of points) {
+    for (let left = x; left < innerWidth; left += tileWidth) {
+      for (let top = y; top < innerHeight; top += tileHeight) {
+        // One diagonal wave. No timers or animation loop while idle.
+        ripple(blocks, left, top, 1350 * left / innerWidth + 650 * top / innerHeight);
+      }
+    }
+  }
+}
+
+function reactToPointer(event) {
+  if (event.pointerType !== "mouse" || event.buttons || photo.open || document.activeElement?.matches("input, textarea")) return;
+  if (event.target.closest(".navbar, a, button, summary, input, textarea")) return;
+  const now = performance.now();
+  if (now < nextRippleAt) return;
+  nextRippleAt = now + 100;
+
+  // Only dots react outside the cards. All commands live inside their terminals.
+  const blocks = occupiedSpace();
+  for (const [x, y] of points) {
+    const left = x + Math.round((event.clientX - x) / tileWidth) * tileWidth;
+    const top = y + Math.round((event.clientY - y) / tileHeight) * tileHeight;
+    const distance = Math.hypot(event.clientX - left, event.clientY - top);
+    if (distance <= 110) ripple(blocks, left, top, distance * 1.4);
+  }
+}
+
+function updateMotion() {
+  if (canHover.matches && !reducedMotion.matches) {
+    window.addEventListener("pointermove", reactToPointer);
+  } else {
+    window.removeEventListener("pointermove", reactToPointer);
+    clearBackground();
+  }
+}
+
+window.addEventListener("blur", clearBackground);
+window.addEventListener("keydown", clearBackground);
+window.addEventListener("pointerdown", clearBackground);
+reducedMotion.addEventListener("change", updateMotion);
+canHover.addEventListener("change", updateMotion);
+updateMotion();
+
+const links = [...document.querySelectorAll("#navigation a")];
+const sections = links.map((link) => document.querySelector(link.hash));
+let current = null;
+function updateLocation() {
+  clearBackground();
+  // Restore instant history navigation once an anchor scroll has started.
+  document.documentElement.classList.remove("nearby");
+  const threshold = header.offsetHeight + window.innerHeight * .25;
+  const atEnd = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight;
+  let index = sections.length - 1;
+  while (!atEnd && index >= 0 && sections[index].getBoundingClientRect().top > threshold) {
+    index--;
+  }
+  if (current === links[index]) return;
+  current?.removeAttribute("aria-current");
+  current = links[index];
+  current?.setAttribute("aria-current", "location");
+}
+window.addEventListener("scroll", updateLocation, { passive: true });
+window.addEventListener("resize", updateLocation);
+updateLocation();
+openingRipple();
+
+// The prompt is just animated text. The real, accessible article sets the
+// dimensions throughout, so revealing a project never moves the next one.
+const entranceMotion = window.matchMedia("screen and (prefers-reduced-motion: no-preference) and (forced-colors: none)");
+if ("IntersectionObserver" in window && entranceMotion.matches) {
+  const template = document.getElementById("project-terminal");
+  const grid = document.querySelector(".project-grid");
+
+  const entering = new Set();
+  let batchTimer;
+
+  function finishProject(card) {
+    entering.delete(card);
+    entrances.unobserve(card);
+    card.classList.remove("queued", "revealing");
+    card.style.removeProperty("--lag");
+    card.querySelector(".terminal")?.remove();
+  }
+
+  function revealProjects() {
+    batchTimer = undefined;
+    const cards = [];
+    const top = header.offsetHeight;
+    for (const card of entering) {
+      if (card.hidden) continue;
+      const rect = card.getBoundingClientRect();
+      // A fast scroll may already have passed the prompt.
+      if (rect.top < top || card.matches(":focus-within")) {
+        finishProject(card);
+      } else if (rect.top < innerHeight) {
+        cards.push(card);
+      }
+    }
+    entering.clear();
+
+    // Pick each start without replacement. Only the timing changes, never
+    // the DOM order. A full viewport takes no longer to start than a pair.
+    const step = 1280 / Math.max(1, cards.length - 1);
+    let delay = 0;
+    while (cards.length) {
+      const [card] = cards.splice(Math.floor(Math.random() * cards.length), 1);
+      entrances.unobserve(card);
+      const terminal = template.content.firstElementChild.cloneNode(true);
+      const command = terminal.querySelector(".terminal-command");
+      command.querySelector("span").textContent = card.querySelector("h3").id;
+      command.style.setProperty("--characters", command.textContent.length);
+      card.style.setProperty("--lag", Math.round(delay) + "ms");
+      card.append(terminal);
+      card.classList.replace("queued", "revealing");
+      delay += step * (.82 + .18 * Math.random());
+    }
+  }
+
+  // Collect adjacent rows that cross the viewport in the same scroll gesture.
+  const entrances = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting && target.classList.contains("queued")) entering.add(target);
+      else entering.delete(target);
+    }
+    if (entering.size && batchTimer === undefined) {
+      batchTimer = setTimeout(revealProjects, 65);
+    }
+  }, { rootMargin: "0px 0px -48px" });
+
+  for (const card of projects) {
+    card.classList.add("queued");
+    entrances.observe(card);
+  }
+  function completeEntrance(event) {
+    if (event.animationName === "terminal-window") finishProject(event.target.parentElement);
+  }
+  grid.addEventListener("animationend", completeEntrance);
+  grid.addEventListener("animationcancel", completeEntrance);
+  grid.addEventListener("focusin", event => {
+    const card = event.target.closest(".project-card");
+    if (card) finishProject(card);
+  });
+  entranceMotion.addEventListener("change", () => {
+    if (!entranceMotion.matches) {
+      clearTimeout(batchTimer);
+      projects.forEach(finishProject);
+    }
+  });
+}
+
+// Stagger only siblings entering together. An item reached separately on a
+// small screen should never wait for siblings that are already offscreen.
+if ("IntersectionObserver" in window && entranceMotion.matches) {
+  const elements = document.querySelectorAll(`
+    .hero > *, section > h2, .experience li, .publication-card,
+    .project-heading, .contact > *, .footer
+  `);
+  const observer = new IntersectionObserver(entries => {
+    const counts = new Map();
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting || !target.classList.contains("approaching")) continue;
+      observer.unobserve(target);
+      target.classList.remove("approaching");
+      if (!entranceMotion.matches || target.matches(":focus-within")) continue;
+      if (target.matches(".publication-card")) {
+        const parent = target.parentElement;
+        const index = counts.get(parent) || 0;
+        counts.set(parent, index + 1);
+        target.style.setProperty("--order", index);
+      }
+      target.classList.add("entering");
+    }
+  }, { rootMargin: "0px 0px -32px" });
+
+  elements.forEach(element => {
+    element.classList.add("approaching");
+    if (!element.matches(".experience li")) observer.observe(element);
+  });
+
+  // Wait for scrolling and for the whole list to clear the bottom edge.
+  // In a short split view, a vertical list may only fit one entry at a time.
+  const timeline = document.querySelector(".experience ol");
+  const timelineLink = document.querySelector('#navigation a[href="#experience"]');
+  const pending = new Set(timeline.children);
+
+  function stopWatchingTimeline() {
+    window.removeEventListener("scroll", checkTimeline);
+    window.removeEventListener("resize", checkTimeline);
+    timeline.removeEventListener("focusin", skipTimeline);
+    timelineLink.removeEventListener("click", openTimeline);
+  }
+
+  function skipTimeline() {
+    stopWatchingTimeline();
+    pending.forEach(finishEntrance);
+    pending.clear();
+  }
+
+  function openTimeline(event) {
+    if (event.detail === 0) skipTimeline(); // Keyboard or assistive technology.
+  }
+
+  function checkTimeline() {
+    const top = header.getBoundingClientRect().bottom;
+    const room = innerHeight - top;
+    const inset = Math.min(100, room * .12);
+    const list = timeline.getBoundingClientRect();
+    const fits = list.height <= room - 2 * inset;
+    // An explicit jump can land with the list just inside the bottom inset.
+    const inside = box => location.hash === "#experience"
+      ? box.bottom <= innerHeight
+      : box.bottom <= innerHeight - inset && box.top + box.height / 2 <= top + room * .62;
+
+    if (room < 280 || !entranceMotion.matches) return skipTimeline();
+    // Ignore small scroll adjustments during initial font or image layout.
+    if (scrollY < inset / 2) {
+      if (inside(list)) skipTimeline();
+      return;
+    }
+    if (fits && !inside(list)) return;
+
+    let order = 0;
+    for (const item of pending) {
+      const box = fits ? list : item.getBoundingClientRect();
+      const tooTall = box.height > room - 2 * inset;
+      if (!tooTall && !inside(box)) continue;
+      pending.delete(item);
+      item.classList.remove("approaching");
+      if (tooTall || box.top < top) continue;
+      item.style.setProperty("--order", order++);
+      item.classList.add("entering");
+    }
+    if (!pending.size) stopWatchingTimeline();
+  }
+
+  window.addEventListener("scroll", checkTimeline, { passive: true });
+  window.addEventListener("resize", checkTimeline);
+  timeline.addEventListener("focusin", skipTimeline);
+  timelineLink.addEventListener("click", openTimeline);
+  if (location.hash === "#experience") skipTimeline();
+  else checkTimeline();
+
+  function finishEntrance(element) {
+    observer.unobserve(element);
+    element.classList.remove("approaching", "entering");
+    element.style.removeProperty("--order");
+  }
+
+  document.addEventListener("animationend", event => {
+    if (!event.pseudoElement && event.target.classList.contains("entering")) {
+      finishEntrance(event.target);
+    }
+  });
+  document.addEventListener("focusin", event => {
+    const element = event.target.closest(".approaching, .entering");
+    if (element) finishEntrance(element);
+  });
+  entranceMotion.addEventListener("change", () => {
+    if (!entranceMotion.matches) {
+      skipTimeline();
+      elements.forEach(finishEntrance);
+    }
+  });
+}
+
+// Draw one temporary network over the Skills grid. Its four hubs follow the
+// real headings and each satellite lands on the first line of its list item.
+function showSkillsGraph(grid, sceneHeight) {
+  const canvas = document.createElement("canvas");
+  canvas.setAttribute("aria-hidden", "true");
+  const ctx = canvas.getContext("2d");
+  if (!ctx || !window.Path2D) return;
+
+  const cards = [...grid.querySelectorAll(".skill-category")];
+  const narrow = mobile.matches;
+  const { width, height, left, top } = grid.getBoundingClientRect();
+  const pixelRatio = Math.min(devicePixelRatio, 2);
+  canvas.width = Math.round(width * pixelRatio);
+  canvas.height = Math.round(height * pixelRatio);
+  ctx.scale(pixelRatio, pixelRatio);
+
+  const mix = (a, b, t) => a + (b - a) * t;
+  const progress = (t, start, duration) => {
+    const p = Math.max(0, Math.min(1, (t - start) / duration));
+    return p * p * (3 - 2 * p);
+  };
+  const blue = getComputedStyle(grid).getPropertyValue("--blue").trim();
+  const paper = getComputedStyle(cards[0]).backgroundColor;
+  // Thin outline marks echo the code mark and the site's other controls.
+  const icons = [
+    "M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18",
+    "M12 2L1 8l11 6 11-6zM2 12l10 5.5L22 12M2 16l10 5.5L22 16",
+    "M3 4h18v6H3zM3 14h18v6H3zM6 7h2M6 17h2",
+    "M2 20h20M5 16v-5M12 16V4M19 16V8"
+  ].map(path => new Path2D(path));
+  const arrival = narrow ? [745, 1090, 1435, 1780] : [745, 1200, 1350, 1780];
+  const groups = cards.map((card, i) => {
+    const title = card.querySelector("h3");
+    const range = document.createRange();
+    range.selectNodeContents(title);
+    const text = range.getBoundingClientRect();
+    const box = title.getBoundingClientRect();
+    const font = parseFloat(getComputedStyle(title).fontSize);
+    const side = i % 2 ? 1 : -1;
+    const rows = [...card.querySelectorAll("li")].map(item => {
+      const rect = item.getBoundingClientRect();
+      const style = getComputedStyle(item);
+      return {
+        item, x: rect.left - left - .8 * parseFloat(style.fontSize),
+        y: rect.top - top + parseFloat(style.lineHeight) / 2
+      };
+    });
+    return {
+      card, title, rows, side,
+      x: box.left - left, y: box.top - top + box.height / 2,
+      labelWidth: text.width, scale: Math.min(1, (narrow ? 17 : 20) / font, width * .59 / text.width)
+    };
+  });
+
+  // Shuffle start times, never the lists. On a short screen resolve the
+  // visible panes in random order before those further down the page.
+  const pending = [...groups];
+  let settleAt = 2240;
+  while (pending.length) {
+    const visible = pending.filter(group => top + group.rows[0].y < innerHeight);
+    const pool = visible.length ? visible : pending;
+    const group = pool[Math.floor(Math.random() * pool.length)];
+    group.settleAt = settleAt;
+    pending.splice(pending.indexOf(group), 1);
+    if (pending.length) settleAt += 440 + Math.random() * 70;
+  }
+  const finishAt = settleAt + 880;
+
+  grid.append(canvas);
+  grid.classList.add("graph-active");
+  let frame;
+  function finish() {
+    cancelAnimationFrame(frame);
+    grid.classList.remove("graph-active");
+    canvas.remove();
+    for (const {card, title, rows} of groups) {
+      card.style.removeProperty("--panel");
+      for (const element of [title, ...rows.map(row => row.item)]) {
+        for (const key of ["--x", "--y", "--size", "--reveal"]) element.style.removeProperty(key);
+      }
+    }
+    window.removeEventListener("resize", finish);
+    entranceMotion.removeEventListener("change", finish);
+    grid.removeEventListener("focusin", finish);
+    document.removeEventListener("visibilitychange", finish);
+  }
+  window.addEventListener("resize", finish);
+  entranceMotion.addEventListener("change", finish);
+  grid.addEventListener("focusin", finish);
+  document.addEventListener("visibilitychange", finish);
+
+  function circle(x, y, r, color, stroke = 0) {
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, 2 * Math.PI);
+    if (stroke) {
+      ctx.lineWidth = stroke;
+      ctx.strokeStyle = color;
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+  }
+
+  // Draw the resting hairline, then pass a single highlight along the curve.
+  function connect(a, b, dx, dy, pulse, strength) {
+    if (strength <= 0) return;
+    const cx = (a.x + b.x) / 2 + dx;
+    const cy = (a.y + b.y) / 2 + dy;
+    ctx.globalAlpha = strength;
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.quadraticCurveTo(cx, cy, b.x, b.y);
+    ctx.strokeStyle = "#9eb6ce";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    if (pulse <= 0 || pulse >= 1) return;
+
+    // Subdivide the curve so the highlight and dot follow the moving nodes.
+    const px = mix(a.x, cx, pulse), py = mix(a.y, cy, pulse);
+    const x = mix(px, mix(cx, b.x, pulse), pulse);
+    const y = mix(py, mix(cy, b.y, pulse), pulse);
+    ctx.globalAlpha *= Math.sin(Math.PI * pulse);
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.quadraticCurveTo(px, py, x, y);
+    ctx.strokeStyle = blue;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    circle(x, y, 7, "#3979bd26");
+    circle(x, y, 3, blue);
+  }
+
+  function hub(node, i) {
+    const {x, y, age, settle, visible, beat} = node;
+    const wave = (age % 1050) / 1050;
+    const r = (narrow ? 18 : 23) * (1 + .12 * beat) * visible * (1 - settle);
+    if (r < .5) return;
+    const alpha = visible * (1 - settle);
+    ctx.globalAlpha = alpha * (1 - wave);
+    circle(x, y, r * (1 + .7 * wave), "#6595c9", 1);
+    ctx.globalAlpha = alpha;
+    circle(x, y, r * (1.18 + .18 * beat), "#3979bd16");
+    circle(x, y, r, paper);
+    circle(x, y, r, blue, 1.6);
+    ctx.globalAlpha *= beat;
+    circle(x, y, r, blue);
+    ctx.globalAlpha = alpha;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(r / 20, r / 20);
+    ctx.translate(-12, -12);
+    ctx.lineWidth = 2;
+    ctx.lineJoin = ctx.lineCap = "round";
+    ctx.strokeStyle = beat > .47 ? "white" : blue;
+    ctx.stroke(icons[i]);
+    ctx.restore();
+  }
+
+  function draw(now) {
+    const elapsed = now - start;
+    if (elapsed >= finishAt) return finish();
+    ctx.clearRect(0, 0, width, height);
+    // Fan out into the panes before any text appears. This keeps the compact
+    // graph's lower nodes clear of a finished list on single-column screens.
+    const fan = progress(elapsed, 1820, 520);
+    const hubs = groups.map((group, i) => {
+      const {title, card, side, scale, labelWidth} = group;
+      const age = Math.max(0, elapsed - i * 105);
+      const visible = progress(age, 0, 320);
+      const spread = progress(age, 0, 670);
+      const local = elapsed - group.settleAt;
+      const settle = progress(local, 0, 535);
+      const beat = Math.sin(Math.PI * progress(elapsed, arrival[i] - 175, 430))
+        + Math.sin(Math.PI * progress(local, -140, 340));
+      const drift = age * .0025 + i * 1.9;
+      const cx = width * (.5 + side * (narrow ? .24 : .21) * (.65 + .35 * spread))
+        + Math.sin(drift) * (narrow ? 6 : 18);
+      const graphY = sceneHeight * (narrow ? (i + .5) / 4 : .43 + (i < 2 ? -1 : 1) * (.14 + .105 * spread));
+      const cy = mix(graphY, group.y + (narrow ? 24 : 58), fan) + Math.cos(drift) * (narrow ? 7 : 14);
+      const labelX = narrow ? cx + (side < 0 ? 34 : -34 - labelWidth * scale) : cx - labelWidth * scale / 2;
+      title.style.setProperty("--x", (labelX - group.x) * (1 - settle) + "px");
+      title.style.setProperty("--y", (cy + (narrow ? 0 : 48) - group.y) * (1 - settle) + "px");
+      title.style.setProperty("--size", mix(scale, 1, settle));
+      title.style.setProperty("--reveal", progress(age, 180, 300));
+      card.style.setProperty("--panel", progress(local, 75, 460));
+      const lift = narrow && side > 0 ? Math.sin(settle * Math.PI) * 36 : 0;
+      return {x: mix(cx, group.x - 15, settle), y: mix(cy, group.y, settle) - lift,
+        cx, cy, beat, age, local, visible, settle,
+        labelX: mix(labelX, group.x, settle), labelY: mix(cy + (narrow ? 0 : 48), group.y, settle),
+        labelWidth: labelWidth * mix(scale, 1, settle)};
+    });
+
+    const link = (i, j, dx, dy) => {
+      const a = hubs[i], b = hubs[j];
+      const fade = progress(Math.max(a.local, b.local), 0, 340);
+      connect(a, b, dx, dy, progress(elapsed, arrival[i], arrival[j] - arrival[i]),
+        (1 - fade) * Math.min(a.visible, b.visible));
+    };
+    if (narrow) {
+      link(0, 1, -8, 10);
+      link(1, 2, 8, 10);
+      link(2, 3, -8, 10);
+    } else {
+      link(0, 1, 0, -60);
+      link(0, 2, width * .27, 0);
+      link(1, 3, -width * .27, 0);
+      link(2, 3, 0, -58);
+    }
+    groups.forEach(({rows, side}, i) => {
+      const node = hubs[i];
+      const {age, local, settle, cx, cy} = node;
+      rows.forEach(({item, x, y}, j) => {
+        const angle = (j - (rows.length - 1) / 2) * (rows.length === 2 ? 1.35 : .94)
+          + .23 * Math.sin(age * .003 + i + j);
+        const sprout = progress(age, 175 + j * 105, 410);
+        const dock = progress(local, 55 + j * 110, 470);
+        const reach = narrow ? Math.min(66, width * .19) : Math.min(164, width * .16);
+        const leaf = {
+          x: mix(cx + side * Math.cos(angle) * reach * sprout, x, Math.max(settle, dock)),
+          y: mix(Math.max(13, cy + Math.sin(angle) * (narrow ? sceneHeight * .089 : 81) * sprout), y, dock)
+        };
+        // Each trained branch sends a pulse back to its hub. The hub lights
+        // up once more, then its satellites become the list's bullet points.
+        const pulse = progress(elapsed, arrival[i] + j * 55, 320);
+        const feedback = progress(local, -230 + j * 45, 220);
+        const returning = feedback > 0;
+        const signal = returning ? feedback : pulse;
+        connect(returning ? leaf : node, returning ? node : leaf,
+          8 * side, 12 * Math.sin(angle), signal, sprout * (1 - dock));
+        ctx.globalAlpha = sprout;
+        const radius = mix(narrow ? 5 : 6, 2.5, dock);
+        circle(leaf.x, leaf.y, radius * (1.65 + .7 * Math.sin(Math.PI * signal)), "#3979bd19");
+        circle(leaf.x, leaf.y, radius, blue);
+        circle(leaf.x, leaf.y, radius * .68 * (1 - pulse), "white");
+        const read = progress(local, 355 + j * 110, 270);
+        item.style.setProperty("--x", 12 * (1 - read) + "px");
+        item.style.setProperty("--reveal", read);
+      });
+      hub(node, i);
+    });
+    // Keep moving connections out of the text, even during the handoff.
+    for (const {labelX, labelY, labelWidth, age} of hubs) {
+      if (age > 180) ctx.clearRect(labelX - 4, labelY - 12, labelWidth + 8, 24);
+    }
+    frame = requestAnimationFrame(draw);
+  }
+  const start = performance.now();
+  draw(start);
+}
+
+if ("IntersectionObserver" in window && entranceMotion.matches && innerHeight >= 380) {
+  const grid = document.querySelector(".skills-grid");
+  const skillsLink = document.querySelector('#navigation a[href="#skills"]');
+
+  function checkSkills() {
+    const { top, height } = grid.getBoundingClientRect();
+    const bar = header.getBoundingClientRect().bottom;
+    const room = innerHeight - bar;
+    if (!entranceMotion.matches || room < 310 || top < bar) return stopWaiting();
+
+    // The final list can be much taller than the temporary four-node graph.
+    // Wait until the graph itself fits, with breathing room below its last node.
+    const inset = Math.min(48, room * .05);
+    const available = innerHeight - top - inset;
+    let sceneHeight = Math.min(height, innerHeight * .68, 560);
+    if (location.hash === "#skills") {
+      // A direct jump reserves room for the heading. Fit the graph under it.
+      const section = grid.parentElement;
+      const landing = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
+        + parseFloat(getComputedStyle(section).scrollMarginTop);
+      if (section.getBoundingClientRect().top <= landing + 1) {
+        sceneHeight = Math.min(sceneHeight, available);
+      }
+    }
+    if (sceneHeight < 250) return stopWaiting();
+    if (available < sceneHeight || top + sceneHeight / 2 > bar + room * .6) return;
+    stopWaiting();
+    showSkillsGraph(grid, sceneHeight);
+  }
+
+  function openSkills(event) {
+    if (event.detail === 0) stopWaiting(); // Keyboard or assistive technology.
+  }
+
+  function stopWaiting() {
+    window.removeEventListener("scroll", checkSkills);
+    window.removeEventListener("resize", checkSkills);
+    skillsLink.removeEventListener("click", openSkills);
+    grid.classList.remove("graph-ready");
+    entranceMotion.removeEventListener("change", stopWaiting);
+    grid.removeEventListener("focusin", stopWaiting);
+  }
+  grid.classList.add("graph-ready");
+  grid.addEventListener("focusin", stopWaiting);
+  entranceMotion.addEventListener("change", stopWaiting);
+  skillsLink.addEventListener("click", openSkills);
+  window.addEventListener("scroll", checkSkills, { passive: true });
+  window.addEventListener("resize", checkSkills);
+  checkSkills();
+}

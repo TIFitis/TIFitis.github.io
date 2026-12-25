@@ -9,6 +9,7 @@
       content="Akash Banerjee is a staff compiler engineer at AMD working on LLVM, MLIR, Flang, OpenMP and AMDGPU offload."
     />
     <title>Akash Banerjee – Staff Compiler Engineer at AMD</title>
+    <link rel="preload" href="fonts/Roboto-Light.ttf" as="font" type="font/ttf" crossorigin />
     <!-- Google Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,99 +21,173 @@
     <link rel="stylesheet" href="styles.css" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   </head>
-  <body>
-    <canvas id="fluid-canvas" aria-hidden="true"></canvas>
-    <!-- Navigation bar -->
+  <body id="home">
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="navbar">
-      <a
-        href="#home"
-        class="brand"
-        id="navbar-toggle"
-        onclick="scrollToSection('home'); return false;"
-      >
-        <span class="brand-full">Akash&nbsp;Banerjee</span>
-        <span class="brand-short">AB</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#about" onclick="scrollToSection('about'); return false;"
-          >About</a
-        >
-        <a href="#skills" onclick="scrollToSection('skills'); return false;"
-          >Skills</a
-        >
-        <a
-          href="#publications"
-          onclick="scrollToSection('publications'); return false;"
-          >Publications</a
-        >
-        <a href="#projects" onclick="scrollToSection('projects'); return false;"
-          >Projects</a
-        >
-        <a href="#contact" onclick="scrollToSection('contact'); return false;"
-          >Contact</a
-        >
-      </nav>
+      <div class="nav-inner">
+        <a href="#home" class="brand" aria-label="Akash Banerjee home">
+          <svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true">
+            <path d="m10 9-7 7 7 7m16-14 7 7-7 7M21 4l-6 24" />
+          </svg>
+          Akash Banerjee
+        </a>
+        <button type="button" class="menu-toggle" aria-label="Menu" aria-controls="navigation" aria-expanded="false" hidden>
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
+          <span>Menu</span>
+        </button>
+        <nav id="navigation" aria-label="Main">
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
+          <a href="#publications">Publications</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
     </header>
 
-    <main class="sections">
-      <!-- Hero section -->
-      <section id="home" class="panel hero">
-        <img
-          src="images/akash.JPEG"
-          alt="Akash Banerjee"
-          class="profile-photo"
-        />
-        <h1>Akash Banerjee</h1>
-        <p>Staff Compiler Engineer at AMD · LLVM/MLIR · C++ Systems</p>
-        <a class="cta-button" href="./Akash_Banerjee_CV.pdf" download>
-          Download CV
-        </a>
-      </section>
+    <div class="backdrop" aria-hidden="true">
+      <svg width="100%" height="100%">
+        <pattern id="dots" width="320" height="276" patternUnits="userSpaceOnUse">
+          <circle cx="24" cy="39" r="1.6" />
+          <circle cx="113" cy="24" r="1.9" />
+          <circle cx="190" cy="67" r="1.5" />
+          <circle cx="281" cy="35" r="1.6" />
+          <circle cx="41" cy="132" r="2" />
+          <circle cx="116" cy="100" r="1.4" />
+          <circle cx="253" cy="131" r="2" />
+          <circle cx="157" cy="176" r="1.7" />
+          <circle cx="85" cy="224" r="1.7" />
+          <circle cx="217" cy="243" r="1.5" />
+          <circle cx="301" cy="205" r="1.8" />
+        </pattern>
+        <rect width="100%" height="100%" fill="url(#dots)" />
+        <g class="ripples"></g>
+      </svg>
+    </div>
 
-      <!-- About section -->
-      <section id="about" class="panel about">
-        <h2>About Me</h2>
-        <div class="about-panel fade-in shadow-fade">
-          <div class="about-content">
-            <p>
-              Hello! I’m Akash, a staff compiler engineer at AMD in the UK. I
-              work on OpenMP target offload in LLVM Flang and MLIR, from
-              Fortran lowering and OpenMP dialect design through LLVM IR
-              generation.
-            </p>
-            <p>
-              My main focus is data mapping: target-data constructs,
-              user-defined and default declare mappers, and derived-type
-              semantics. I have also helped move reusable offload code
-              generation from Clang into OpenMPIRBuilder, allowing Clang and
-              MLIR-based frontends to share the same implementation.
-            </p>
-            <p>
-              My background also includes performance engineering, program
-              analysis and formal verification. I’m always happy to chat about
-              compilers, open source or interesting systems problems.
-            </p>
-            <p>
-              When I’m not coding, you can find me losing at DOTA&nbsp;2,
-              staring at my fish tanks, or giving pats to Simba (OTRB). I’m also
-              <a class="link-inherit" href="https://unsplash.com/@tifitis" target="_blank" rel="noopener">learning photography</a>&nbsp;🙂
-            </p>
+    <main id="main" tabindex="-1">
+      <section id="about" class="hero" aria-labelledby="name">
+        <img
+          class="profile-photo"
+          src="images/akash-640.webp"
+          srcset="
+            images/akash-320.webp 320w,
+            images/akash-640.webp 640w,
+            images/akash-960.webp 960w
+          "
+          sizes="(max-width: 42em) 8rem, (max-width: 65em) 29vw, 19rem"
+          width="640"
+          height="853"
+          fetchpriority="high"
+          alt="Akash Banerjee"
+        />
+        <div class="intro">
+          <h1 id="name">Hi, I’m Akash!</h1>
+          <p class="role">Staff Compiler Engineer at AMD</p>
+          <p>
+            I’m based in the UK, where I work on LLVM/MLIR and GPU offload.
+            I write C++ for Flang, LLVM’s Fortran compiler, focusing on how
+            OpenMP maps data between the host and AMD GPUs.
+          </p>
+          <p>
+            I’ve also worked on performance engineering, program analysis
+            and formal verification.
+          </p>
+          <p>
+            When I’m not coding, you can find me losing at DOTA&nbsp;2,
+            staring at my fish tanks or learning
+            <a
+              class="photography"
+              href="https://unsplash.com/@tifitis"
+              aria-label="Photography on Unsplash (opens in a new tab)"
+              target="_blank"
+              rel="noopener"
+            >photography</a>.
+          </p>
+          <p class="remembrance">
+            In memory of my dog,
+            <a id="simba" href="images/simba.jpg" title="View a photo of Simba" aria-label="Simba, view photo">
+              <span>Simba</span>
+              <svg width="24" height="18" viewBox="0 0 26 18" role="img" aria-label="Rainbow bridge">
+                <path stroke="#b95852" d="M2 15a11 11 0 0 1 22 0" />
+                <path stroke="#aa7528" d="M5 15a8 8 0 0 1 16 0" />
+                <path stroke="#397768" d="M8 15a5 5 0 0 1 10 0" />
+                <path stroke="#576c9f" d="M11 15a2 2 0 0 1 4 0" />
+              </svg>
+            </a>
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="./Akash_Banerjee_CV.pdf" download>
+              <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+              </svg>
+              Download CV
+            </a>
+            <a class="button" href="https://github.com/TIFitis" target="_blank" rel="noopener">
+              <svg width="19" height="19" viewBox="0 0 496 512" fill="currentColor" aria-hidden="true">
+                <use href="#github-icon" />
+              </svg>
+              GitHub
+            </a>
+            <a class="button" href="https://www.linkedin.com/in/akashbanerjeeab/" target="_blank" rel="noopener">
+              <svg width="19" height="19" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
+                <use href="#linkedin-icon" />
+              </svg>
+              LinkedIn
+            </a>
           </div>
         </div>
       </section>
 
+      <section id="experience" class="experience" aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Experience &amp; education</h2>
+        <ol role="list">
+          <li>
+            <div>
+              <span>2026–Present</span>
+              <strong>Member of Technical Staff</strong>
+              AMD
+            </div>
+          </li>
+          <li>
+            <div>
+              <span>2022–2026</span>
+              <strong>Senior Compiler Engineer</strong>
+              AMD
+            </div>
+          </li>
+          <li>
+            <div>
+              <span>2021–2022</span>
+              <strong>Graphics Compiler Engineer</strong>
+              Imagination Technologies
+            </div>
+          </li>
+          <li class="education">
+            <div>
+              <span>2019–2021 · Education</span>
+              <strong>M.Tech. in Computer Science and Engineering</strong>
+              IIT Hyderabad
+            </div>
+          </li>
+        </ol>
+      </section>
+
       <!-- Skills section -->
-      <section id="skills" class="panel skills">
+      <section id="skills" class="skills">
         <h2>Skills</h2>
         <div class="skills-grid">
-          <div class="skill-category fade-in shadow-fade">
+          <div class="skill-category">
             <h3>Programming</h3>
             <ul>
               <li>C++ (primary), C and Python</li>
               <li>Working knowledge of Rust, Java, JavaScript and C#</li>
             </ul>
           </div>
-          <div class="skill-category fade-in shadow-fade">
+          <div class="skill-category">
             <h3>Frameworks &amp; Tools</h3>
             <ul>
               <li>LLVM, MLIR, Flang, OpenMP and OpenMPIRBuilder</li>
@@ -120,7 +195,7 @@
               <li>Git, GDB, LLDB and LaTeX</li>
             </ul>
           </div>
-          <div class="skill-category fade-in shadow-fade">
+          <div class="skill-category">
             <h3>Systems</h3>
             <ul>
               <li>OpenMP target offload and data mapping</li>
@@ -128,7 +203,7 @@
               <li>Regression testing, CI/CD and build infrastructure</li>
             </ul>
           </div>
-          <div class="skill-category fade-in shadow-fade">
+          <div class="skill-category">
             <h3>Analysis</h3>
             <ul>
               <li>Program analysis and formal verification</li>
@@ -138,389 +213,799 @@
         </div>
       </section>
 
-      <!-- Publications section -->
-      <section id="publications" class="panel publications projects">
-        <h2>Publications</h2>
-        <div class="project-grid">
-          <article class="project-card fade-in shadow-fade publication-card">
+      <section id="publications" class="publication" aria-labelledby="publications-heading">
+        <h2 id="publications-heading">Featured publications</h2>
+        <div class="publication-grid">
+          <article class="publication-card">
+            <p class="venue">SC26 · LLVM-HPC2026</p>
+            <h3>
+              Keeping Up the Pace: Growing AMD Flang’s OpenMP Offloading Ecosystem
+            </h3>
+            <p>
+              How OpenMP offloading in AMD Flang evolved over the year
+              leading up to SC26.
+            </p>
+            <p>
+              Dominik Adamski, Sergio Afonso Fumero, <strong>Akash Banerjee</strong>,
+              Pranav Bhandarkar, Andrew Gozillon, Michael Klemm, Michael Kruse,
+              Jan Leyonberg, Dan Palermo, Krzysztof Parzyszek, Hafiz Abid Qadeer,
+              and Krishna Chaitanya Sankisa.
+            </p>
+            <a href="https://sc26.supercomputing.org/proceedings/workshops/workshop_pages/ws_llvmf101.html" target="_blank" rel="noopener">
+              View in the SC26 archive</a>
+          </article>
+          <article class="publication-card">
+            <p class="venue">SC Workshops ’25 · ACM · November&nbsp;2025</p>
             <h3>
               Implementing OpenMP Offload Support in the AMD Next Generation
               Fortran Compiler
             </h3>
-            <small>SC Workshops ’25 · ACM · November 2025</small>
+            <p>
+              The architecture and implementation of OpenMP target offload
+              in LLVM Flang.
+            </p>
             <p>
               Dominik Adamski, Sergio Afonso, <strong>Akash Banerjee</strong>,
-              et al. Proceedings of the SC ’25 Workshops, pp. 1028–1038. The
-              paper describes the architecture and implementation of OpenMP
-              target offload in LLVM Flang.
+              et al. Proceedings of the SC ’25 Workshops, pp.&nbsp;1028–1038.
             </p>
-            <a
-              href="https://doi.org/10.1145/3731599.3767478"
-              target="_blank"
-              rel="noopener"
-              >Read on ACM Digital Library</a
-            >
+            <a href="https://doi.org/10.1145/3731599.3767478" target="_blank" rel="noopener">
+              Read on ACM Digital Library</a>
           </article>
         </div>
       </section>
 
-      <!-- Projects section -->
-      <section id="projects" class="panel projects">
-        <h2>Projects</h2>
-        <p class="project-intro">
-          Selected compiler, low-level systems and verification work. Current
-          LLVM projects are shown first; older research projects are retained
-          where they show end-to-end systems work.
-        </p>
+      <section id="projects" class="projects" aria-labelledby="projects-heading">
+        <header class="project-heading">
+          <h2 id="projects-heading">Projects</h2>
+          <nav class="themes" aria-label="Filter projects by theme" hidden>
+            <a href="#projects" aria-current="true">All</a>
+            <a id="compilers" href="#compilers">Compilers</a>
+            <a id="verification" href="#verification">Verification</a>
+            <a id="systems" href="#systems">Systems</a>
+          </nav>
+          <span class="project-count" role="status"></span>
+        </header>
         <div class="project-grid">
-          <div class="project-card featured-project fade-in shadow-fade">
-            <h3>End-to-End OpenMP Data Mapping</h3>
-            <small>2023–Present · Flang/MLIR/LLVM</small>
+          <article class="project-card featured" data-theme="compilers">
+            <h3 id="gpu-transfers">OpenMP Transfer Packing &amp; Sizing</h3>
+            <small><time datetime="2026-09">Sep</time>–<time datetime="2026-12">Dec&nbsp;2026</time> · Flang/MLIR</small>
+            <div class="project-copy">
+              <p>
+                I changed Flang to pack eligible scalar fields of a Fortran
+                derived type into one transfer to an AMD GPU. A generated
+                OpenMP target region writes each value to its device address.
+              </p>
+              <p>
+                In a <a href="https://github.com/llvm/llvm-project/pull/219488#issuecomment-5457410867">local test</a>
+                motivated by VASP, the packed update took about 24&nbsp;µs.
+                Combining only contiguous fields took about 377&nbsp;µs.
+              </p>
+              <p>
+                My separate proposal to include ABI padding in OpenMP
+                transfer sizes is still open.
+              </p>
+            </div>
+            <details class="sources">
+              <summary id="changes-gpu-transfers" aria-labelledby="changes-gpu-transfers gpu-transfers">
+                Relevant PRs
+              </summary>
+              <ul>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/pull/219488" target="_blank" rel="noopener">
+                    <span>Pack scalar updates into one AMDGPU transfer</span> <code>#219488</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/pull/251584" target="_blank" rel="noopener">
+                    <span>Include padding in mapped storage sizes (open proposal)</span> <code>#251584</code>
+                  </a>
+                </li>
+              </ul>
+            </details>
+          </article>
+          <article class="project-card featured" data-theme="compilers">
+            <h3 id="mapper-semantics">Mapper Semantics, AUTOMAP &amp; Diagnostics</h3>
+            <small><time datetime="2025-05">May&nbsp;2025</time>–<time datetime="2026-11">Nov&nbsp;2026</time> · Flang/MLIR</small>
+            <div class="project-copy">
+              <p>
+                Flang used to allow just one default mapper across all derived
+                types. I helped correct the scope rules for named and default
+                mappers so each type can have its own default.
+              </p>
+              <p>
+                I stopped nested mappers from mapping components twice and
+                fixed AUTOMAP for allocatable arrays. I clarified Flang’s warning
+                about when an allocatable component needs a matching exit
+                to avoid a stale descriptor mapping.
+              </p>
+            </div>
+            <details class="sources">
+              <summary id="changes-mapper-semantics" aria-labelledby="changes-mapper-semantics mapper-semantics">
+                Relevant PRs
+              </summary>
+              <ul>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/pull/244624" target="_blank" rel="noopener">
+                    <span>Clarify descriptor lifetime warnings</span> <code>#244624</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/pull/215639" target="_blank" rel="noopener">
+                    <span>Compose nested mappers without duplicate maps</span> <code>#215639</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/pull/162501" target="_blank" rel="noopener">
+                    <span>Fix AUTOMAP for allocatable arrays</span> <code>#162501</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/pull/140560" target="_blank" rel="noopener">
+                    <span>Check mapper scope and defaults per type</span> <code>#140560</code>
+                  </a>
+                </li>
+              </ul>
+            </details>
+          </article>
+          <article class="project-card" data-theme="compilers">
+            <h3 id="strided-updates">Strided Fortran Array Updates</h3>
+            <small><time datetime="2026-11">Nov&nbsp;2026</time> · Flang/MLIR/libomptarget</small>
             <p>
-              Built core pieces of the OpenMP mapping path for LLVM Flang and
-              MLIR: map representation, target-region mapping, map-clause
-              attachment, FIR conversion, LLVM IR translation and mapper
-              emission. The work covers explicit user mappers, default mappers
-              and derived-type component mapping.
+              An OpenMP <code>target update</code> could overwrite elements
+              outside a Fortran array section and miss some inside it.
+              I co-authored the compiler and runtime fix. Flang and MLIR
+              preserve the strides between elements, and the runtime copies
+              only the selected elements in either direction, skipping empty
+              sections.
             </p>
-            <a
-              href="https://github.com/llvm/llvm-project/pulls?q=is%3Apr+author%3ATIFitis"
-              target="_blank"
-              rel="noopener"
-              >LLVM contributions</a
-            >
-          </div>
-          <div class="project-card featured-project fade-in shadow-fade">
-            <h3>Mapper Semantics, AUTOMAP &amp; Diagnostics</h3>
-            <small>2026 · Flang/MLIR</small>
+            <details class="sources">
+              <summary id="changes-strided-updates" aria-labelledby="changes-strided-updates strided-updates">
+                Relevant PRs
+              </summary>
+              <ul>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/pull/235006" target="_blank" rel="noopener">
+                    <span>Preserve array strides and descriptors for deferred updates</span> <code>#235006</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/pull/240503" target="_blank" rel="noopener">
+                    <span>Integrate the lowering and fix gaps and empty updates in libomptarget</span> <code>#240503</code>
+                  </a>
+                </li>
+              </ul>
+            </details>
+          </article>
+          <article class="project-card" data-theme="compilers">
+            <h3 id="gpu-memory">GPU Loop Memory &amp; Synchronisation</h3>
+            <small><time datetime="2026-06">Jun</time>–<time datetime="2026-10">Oct&nbsp;2026</time> · Flang/OpenMPIRBuilder</small>
+            <div class="project-copy">
+              <p>
+                I co-authored a fix for crashes in Fortran OpenMP
+                <code>target teams distribute parallel do</code> loops.
+                Flang now allocates runtime-sized private arrays on the heap
+                and frees them after the loop.
+              </p>
+              <p>
+                I also helped restore required barriers after device worksharing
+                loops. Placing the barrier outside the loop body lets even
+                threads with no iterations reach it.
+              </p>
+            </div>
+            <details class="sources">
+              <summary id="changes-gpu-memory" aria-labelledby="changes-gpu-memory gpu-memory">
+                Relevant PRs
+              </summary>
+              <ul>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/pull/227735" target="_blank" rel="noopener">
+                    <span>Restore implicit barriers for worksharing loops without nowait</span> <code>#227735</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/pull/200841" target="_blank" rel="noopener">
+                    <span>Move runtime-sized private arrays to the heap</span> <code>#200841</code>
+                  </a>
+                </li>
+              </ul>
+            </details>
+          </article>
+          <article class="project-card" data-theme="compilers">
+            <h3 id="inferred-mapping">Fortran Data Mapping &amp; Device Pointers</h3>
+            <small><time datetime="2024-09">Sep&nbsp;2024</time>–<time datetime="2025-12">Dec&nbsp;2025</time> · Flang/MLIR</small>
+            <div class="project-copy">
+              <p>
+                I implemented AUTOMAP lowering and an FIR pass that turns
+                inferred mappings into explicit target-data operations. I added
+                implicit default mappers for derived types and extended mapping
+                to nested allocatable components.
+              </p>
+              <p>
+                I co-authored the change that lets <code>use_device_ptr</code>
+                and <code>use_device_addr</code> reuse mapping information for
+                derived types. I fixed <code>close</code> mapping for standalone
+                <code>C_PTR</code> values under unified shared memory and
+                restored <code>is_device_ptr</code> support so target regions
+                can use device pointers directly.
+              </p>
+            </div>
+            <details class="sources">
+              <summary id="changes-inferred-mapping" aria-labelledby="changes-inferred-mapping inferred-mapping">
+                Relevant changes
+              </summary>
+              <ul>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/pull/170851" target="_blank" rel="noopener">
+                    <span>Restore is_device_ptr lowering in Flang and MLIR (reland)</span> <code>#170851</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/pull/140562" target="_blank" rel="noopener">
+                    <span>Generate default mappers for derived types</span> <code>#140562</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/pull/163258" target="_blank" rel="noopener">
+                    <span>Fix close mapping under USM and limit use_device_ptr member expansion</span> <code>#163258</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/pull/160766" target="_blank" rel="noopener">
+                    <span>Map nested allocatable components</span> <code>#160766</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/commit/1fd1d634630754cc9b9c4b5526961d5856f64ff9" target="_blank" rel="noopener">
+                    <span>Convert AUTOMAP to target data in FIR</span> <code>1fd1d634</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/pull/151513" target="_blank" rel="noopener">
+                    <span>Lower the AUTOMAP modifier in Flang</span> <code>#151513</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/pull/101703" target="_blank" rel="noopener">
+                    <span>Reuse map information for device pointers and addresses, with Raghu Maddhipatla</span> <code>#101703</code>
+                  </a>
+                </li>
+              </ul>
+            </details>
+          </article>
+          <article class="project-card" data-theme="compilers">
+            <h3 id="complex-lowering">AMDGPU Complex-Type &amp; Math Lowering</h3>
+            <small><time datetime="2025-07">Jul</time>–<time datetime="2025-09">Sep&nbsp;2025</time> · Flang/MLIR/ROCDL</small>
+            <div class="project-copy">
+              <p>
+                On AMD GPUs, I added support for complex arguments and return
+                values and lowered complex math to ROCDL calls. For general
+                complex powers, I used logarithms, multiplication and
+                exponentials.
+              </p>
+              <p>
+                I added MLIR’s <code>complex.powi</code> for integer exponents,
+                so the compiler can simplify a cube to two multiplications.
+                I also wrote Flang’s <code>ConvertComplexPow</code> pass for
+                runtime calls. Flang skips that pass on AMDGPU targets.
+              </p>
+            </div>
+            <details class="sources">
+              <summary id="changes-complex-lowering" aria-labelledby="changes-complex-lowering complex-lowering">
+                Relevant PRs
+              </summary>
+              <ul>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/pull/158722" target="_blank" rel="noopener">
+                    <span>Add and simplify complex powers with integer exponents</span> <code>#158722</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/pull/158642" target="_blank" rel="noopener">
+                    <span>Add Flang’s runtime-call pass and skip it on AMDGPU</span> <code>#158642</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/pull/153183" target="_blank" rel="noopener">
+                    <span>Lower general complex powers on AMD GPUs</span> <code>#153183</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/pull/144924" target="_blank" rel="noopener">
+                    <span>Support complex arguments and return values</span> <code>#144924</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/pull/144926" target="_blank" rel="noopener">
+                    <span>Lower complex operations to ROCDL calls</span> <code>#144926</code>
+                  </a>
+                </li>
+              </ul>
+            </details>
+          </article>
+          <article class="project-card featured" data-theme="compilers">
+            <h3 id="data-mapping">End-to-End OpenMP Data Mapping</h3>
+            <small><time datetime="2024-11">Nov&nbsp;2024</time>–<time datetime="2025-03">Mar&nbsp;2025</time> · Flang/MLIR/LLVM</small>
             <p>
-              Implemented AUTOMAP lowering and mapper-semantics fixes for
-              partial maps, nested types, pointer captures and data-motion
-              directives. Added diagnostics for unsafe descriptor mappings so
-              incorrect offload cases fail clearly instead of producing
-              misleading generated code.
+              With <code>declare mapper</code>, Fortran programmers can choose
+              which parts of a derived type move between host and GPU. I helped
+              implement it in Flang and MLIR by lowering explicit mapper
+              selections, linking default mappers when available and translating
+              mapper definitions into LLVM IR.
             </p>
-            <a
-              href="https://github.com/llvm/llvm-project/commits/main/?author=TIFitis"
-              target="_blank"
-              rel="noopener"
-              >LLVM contributions</a
-            >
-          </div>
-          <div class="project-card featured-project fade-in shadow-fade">
-            <h3>Derived-Type &amp; Inferred Mapping</h3>
-            <small>2025 · Flang/MLIR</small>
+            <details class="sources">
+              <summary id="changes-data-mapping" aria-labelledby="changes-data-mapping data-mapping">
+                Relevant PRs
+              </summary>
+              <ul>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/pull/131006" target="_blank" rel="noopener">
+                    <span>Link default mappers for derived types</span> <code>#131006</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/pull/117046" target="_blank" rel="noopener">
+                    <span>Lower Fortran declare mapper directives</span> <code>#117046</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/pull/121001" target="_blank" rel="noopener">
+                    <span>Lower explicit mappers in map clauses</span> <code>#121001</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/pull/124746" target="_blank" rel="noopener">
+                    <span>Translate declare mapper to LLVM IR</span> <code>#124746</code>
+                  </a>
+                </li>
+              </ul>
+            </details>
+          </article>
+          <article class="project-card featured" data-theme="compilers">
+            <h3 id="offload-codegen">Reusable OpenMP Offload Code Generation</h3>
+            <small><time datetime="2023-06">Jun&nbsp;2023</time>–<time datetime="2024-12">Dec&nbsp;2024</time> · Clang/OpenMPIRBuilder/MLIR</small>
+            <div class="project-copy">
+              <p>
+                I moved parts of Clang’s OpenMP code generation into
+                OpenMPIRBuilder so other frontends could reuse them. Clang now
+                uses the builder for target-data calls, mapping arrays and
+                descriptors, device pointer and address privatisation, loop
+                dispatch helpers and user-defined mappers.
+              </p>
+              <p>
+                I also co-authored the move of GPU reduction code generation
+                into the builder. In 2025, MLIR began using that shared code
+                to lower OpenMP teams reductions to LLVM IR.
+              </p>
+            </div>
+            <details class="sources">
+              <summary id="changes-offload-codegen" aria-labelledby="changes-offload-codegen offload-codegen">
+                Relevant changes
+              </summary>
+              <ul>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/pull/110001" target="_blank" rel="noopener">
+                    <span>Migrate user-defined mapper code generation</span> <code>#110001</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/pull/80343" target="_blank" rel="noopener">
+                    <span>Move GPU reductions into the builder with Jan Leyonberg</span> <code>#80343</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/pull/133310" target="_blank" rel="noopener">
+                    <span>Follow-up by Jan Leyonberg reusing the builder in MLIR</span> <code>#133310</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/commit/5d9ccd7a96930351519ccbe5f85b127faa0dda9a" target="_blank" rel="noopener">
+                    <span>Move loop dispatch helpers to OpenMPIRBuilder</span> <code>5d9ccd7a</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/commit/227012cbd71f7f55c9f28f561a069628a964a97a" target="_blank" rel="noopener">
+                    <span>Move device pointer and address privatisation</span> <code>227012cb</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/commit/4a49226537abafc9b372ba8ef61d14a817a5226a" target="_blank" rel="noopener">
+                    <span>Use the shared builder for Clang target data</span> <code>4a492265</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/commit/3401a5f7584a2f12a90a7538aee2ae37038c82a9" target="_blank" rel="noopener">
+                    <span>Move mapping arrays and descriptors</span> <code>3401a5f7</code>
+                  </a>
+                </li>
+              </ul>
+            </details>
+          </article>
+          <article class="project-card" data-theme="compilers">
+            <h3 id="array-bounds">Mapping Arrays with Runtime Bounds</h3>
+            <small><time datetime="2024-09">Sep&nbsp;2024</time> · Flang/OpenMP</small>
             <p>
-              Implemented AUTOMAP lowering and an FIR pass that converts
-              inferred mappings into explicit target-data operations, then
-              extended implicit mapping to nested allocatable components of
-              Fortran derived types.
+              I fixed how Flang maps arrays whose size is unknown at compile
+              time. When lowering to LLVM, Flang now uses the runtime bounds
+              if the array type lacks complete size information.
             </p>
-            <a
-              href="https://github.com/llvm/llvm-project/commits/main/?author=TIFitis"
-              target="_blank"
-              rel="noopener"
-              >LLVM contributions</a
-            >
-          </div>
-          <div class="project-card featured-project fade-in shadow-fade">
-            <h3>AMDGPU Complex-Type &amp; Math Lowering</h3>
-            <small>2025 · Flang/MLIR/ROCDL</small>
+            <details class="sources">
+              <summary id="changes-array-bounds" aria-labelledby="changes-array-bounds array-bounds">
+                Relevant PRs
+              </summary>
+              <ul>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/pull/107247" target="_blank" rel="noopener">
+                    <span>Use runtime bounds when mapping arrays</span> <code>#107247</code>
+                  </a>
+                </li>
+              </ul>
+            </details>
+          </article>
+          <article class="project-card" data-theme="compilers">
+            <h3 id="target-data">OpenMP Target Data &amp; Region Isolation</h3>
+            <small><time datetime="2023-01">Jan</time>–<time datetime="2023-11">Nov&nbsp;2023</time> · Flang/MLIR/OpenMPIRBuilder</small>
+            <div class="project-copy">
+              <p>
+                I added Fortran lowering for target regions and helped implement
+                their map clauses, <code>target data</code>,
+                <code>target enter data</code> and <code>target exit data</code>
+                across Flang, FIR-to-LLVM conversion and OpenMPIRBuilder.
+              </p>
+              <p>
+                To keep optimisations from reusing host expressions inside
+                <code>omp.target</code>, I made mapped inputs explicit region
+                arguments, including those Flang captures implicitly. I linked
+                those arguments to LLVM values and removed the early outlining
+                pass that Flang no longer needed.
+              </p>
+            </div>
+            <details class="sources">
+              <summary id="changes-target-data" aria-labelledby="changes-target-data target-data">
+                Relevant changes
+              </summary>
+              <ul>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/commit/fbaf2c6cf7b207145dbda0d1cbadd0b446a21199" target="_blank" rel="noopener">
+                    <span>Isolate target regions and capture mapped inputs in Flang</span> <code>fbaf2c6c</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/commit/72e2387c0528be72999beabf532e6929d3054e03" target="_blank" rel="noopener">
+                    <span>Connect region arguments to LLVM values</span> <code>72e2387c</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/commit/63752399f8323460f685c8431aae7269ea3f27a2" target="_blank" rel="noopener">
+                    <span>Remove the obsolete early outlining pass</span> <code>63752399</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/commit/2cfbbfc06f2a655ccec297000bacb9a1104bedce" target="_blank" rel="noopener">
+                    <span>Lower OpenMP target regions in Flang</span> <code>2cfbbfc0</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/commit/2d373e4dc7e97b0b2d7022d8d04e64834204187c" target="_blank" rel="noopener">
+                    <span>Generate target-data calls in OpenMPIRBuilder</span> <code>2d373e4d</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/commit/a536d3e40e088ab725c6d2e6c0b8ca21451b511c" target="_blank" rel="noopener">
+                    <span>Convert target data from FIR to the LLVM dialect</span> <code>a536d3e4</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/commit/0488ecb5696d93c3d149bab45268992a4744e668" target="_blank" rel="noopener">
+                    <span>Lower target data, enter data and exit data</span> <code>0488ecb5</code>
+                  </a>
+                </li>
+              </ul>
+            </details>
+          </article>
+          <article class="project-card" data-theme="compilers">
+            <h3 id="openmp-infrastructure">Shared OpenMP Infrastructure</h3>
+            <small><time datetime="2022-11">Nov&nbsp;2022</time> · Clang/OpenMPIRBuilder</small>
             <p>
-              Added AMDGPU handling for complex function arguments and
-              results, together with complex operations and ROCDL lowerings
-              required by Flang workloads.
+              I moved offload metadata loading from Clang to OpenMPIRBuilder
+              and switched Clang’s OpenMP code to the builder’s existing
+              helper for creating internal variables.
             </p>
-            <a
-              href="https://github.com/llvm/llvm-project/commits/main/?author=TIFitis"
-              target="_blank"
-              rel="noopener"
-              >LLVM contributions</a
-            >
-          </div>
-          <div class="project-card featured-project fade-in shadow-fade">
-            <h3>Reusable OpenMP Offload Code Generation</h3>
-            <small>2022–2024 · Clang/OpenMPIRBuilder/MLIR</small>
+            <details class="sources">
+              <summary id="changes-openmp-infrastructure" aria-labelledby="changes-openmp-infrastructure openmp-infrastructure">
+                Relevant changes
+              </summary>
+              <ul>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/commit/87f652d31f6dcb493e4e3290d694e52c092cecb1" target="_blank" rel="noopener">
+                    <span>Reuse the builder’s internal variable helper</span> <code>87f652d3</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/llvm/llvm-project/commit/a3463a9f5cb0880357fd3e4c47ed4c2b09f0e6fc" target="_blank" rel="noopener">
+                    <span>Move offload metadata loading into OpenMPIRBuilder</span> <code>a3463a9f</code>
+                  </a>
+                </li>
+              </ul>
+            </details>
+          </article>
+          <article class="project-card" data-theme="verification">
+            <h3 id="llvm2goto">LL2GB (LLVM2GOTO)</h3>
+            <small><time datetime="2019">2019</time>–<time datetime="2022">2022</time> · Program verification</small>
             <p>
-              Migrated reusable offload code generation from Clang into
-              OpenMPIRBuilder, including target-data calls, mapping arrays and
-              descriptors, device privatisation, GPU reductions and mapper
-              emission. These paths are reused by Clang and MLIR-based
-              frontends.
+              LL2GB translates LLVM IR into CPROVER’s GOTO representation so
+              CBMC can check programs from different LLVM frontends. I added
+              symbol handling, switch statements and function pointers, then
+              updated the translator for LLVM 14 and CBMC 5.54 in 2022.
             </p>
-            <a
-              href="https://github.com/llvm/llvm-project/commits/main/?author=TIFitis"
-              target="_blank"
-              rel="noopener"
-              >LLVM contributions</a
-            >
-          </div>
-          <div class="project-card featured-project fade-in shadow-fade">
-            <h3>OpenMP Target-Data Constructs</h3>
-            <small>2023 · Flang/MLIR/OpenMPIRBuilder</small>
+            <details class="sources">
+              <summary id="changes-llvm2goto" aria-labelledby="changes-llvm2goto llvm2goto">
+                Source, changes &amp; credits
+              </summary>
+              <ul>
+                <li>
+                  <a href="https://github.com/TIFitis/llvm2goto" target="_blank" rel="noopener">
+                    <span>LLVM2GOTO source and acknowledgements</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/sbjoshi/llvm2goto/pull/45" target="_blank" rel="noopener">
+                    <span>Update LLVM and CBMC compatibility</span> <code>#45</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/TIFitis/llvm2goto/commit/5820ea683d7abc0f228fd141c3b221957b993f42" target="_blank" rel="noopener">
+                    <span>Support switch cases and function pointers</span> <code>5820ea68</code>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/TIFitis/llvm2goto/commit/3094f86cd66801999f7326b2670a59bd175fee20" target="_blank" rel="noopener">
+                    <span>Add symbol utilities to the translator</span> <code>3094f86c</code>
+                  </a>
+                </li>
+              </ul>
+              <p>
+                The project credits Rasika Sapate for work on the earlier
+                implementation and Dr Saurabh Joshi for guidance.
+              </p>
+            </details>
+          </article>
+          <article class="project-card" data-theme="systems">
+            <h3 id="proteus">Proteus: Polymorphic Compilation</h3>
+            <small><time datetime="2021-06">Jun&nbsp;2021</time> · Compiler systems</small>
             <p>
-              Added operations and end-to-end lowering for
-              <code>target data</code>, <code>target enter data</code> and
-              <code>target exit data</code>, spanning Flang lowering,
-              FIR-to-LLVM conversion and OpenMPIRBuilder translation, together
-              with map support for target regions.
+              A program’s timing or memory access patterns can reveal sensitive
+              inputs. For my master’s thesis, I built Proteus to mitigate a class
+              of side-channel attacks through polymorphic compilation and
+              execution. I studied how code transformations affect low-level
+              behaviour and assessed the trade-off between security and runtime
+              overhead.
             </p>
-            <a
-              href="https://github.com/llvm/llvm-project/commits/main/?author=TIFitis"
-              target="_blank"
-              rel="noopener"
-              >LLVM contributions</a
-            >
-          </div>
-          <!-- Project 9 -->
-          <div class="project-card fade-in shadow-fade">
-            <h3>Proteus: Polymorphic Compilation</h3>
-            <small>Jun&nbsp;2021 · Compiler systems</small>
+          </article>
+          <article class="project-card" data-theme="compilers">
+            <h3 id="bpi">BPI Enhancements</h3>
+            <small><time datetime="2020-04">Apr&nbsp;2020</time></small>
             <p>
-              Designed and built a compiler tool using polymorphic compilation
-              and execution techniques to mitigate a class of side-channel
-              attacks with low overhead. This was my master's thesis work and
-              sits at the boundary between compiler transformations and
-              low-level execution behaviour.
+              To estimate branch probabilities without runtime profiles, I
+              extended LLVM’s Branch Probability Information pass to use
+              pointer alias analysis and recognise repeated loads. The project
+              reported an average speed-up of 1.07× and was accepted as a
+              poster at EuroLLVM 2020.
             </p>
-          </div>
-          <!-- Project 5 -->
-          <div class="project-card fade-in shadow-fade">
-            <h3>BPI Enhancements</h3>
-            <small>Apr&nbsp;2020</small>
+            <div class="project-links">
+              <a
+                href="https://github.com/TIFitis/BPI--llvm"
+                target="_blank"
+                rel="noopener"
+                >BPI source</a
+              >
+              <a
+                href="https://llvm.org/devmtg/2020-04/talks.html#Poster_89"
+                target="_blank"
+                rel="noopener"
+                >EuroLLVM poster</a
+              >
+            </div>
+          </article>
+          <article class="project-card" data-theme="verification">
+            <h3 id="pinaka">Pinaka: Loop Acceleration</h3>
+            <small><time datetime="2019-10">Oct&nbsp;2019</time> · Program verification</small>
             <p>
-              Proposed and implemented improvements to the Branch Probability
-              Information pass in LLVM to allow better static profiling. The
-              enhancements led to speed‑ups of up to 1.07× and were accepted as
-              a poster at EuroLLVM&nbsp;2020.
+              I added loop acceleration to Pinaka, a symbolic execution tool
+              for verifying C programs used in SV-COMP. The aim was to find
+              counterexamples faster in loops that simulate polynomial functions.
             </p>
-            <a
-              href="https://github.com/TIFitis/BPI--llvm"
-              aria-label="Project source link"
-              target="_blank"
-              rel="noopener"
-              >Source</a
-            >
-            <a
-              href="https://llvm.org/devmtg/2020-04/talks.html#Poster_89"
-              target="_blank"
-              rel="noopener"
-              >Poster</a
-            >
-          </div>
-          <!-- Project 6 -->
-          <div class="project-card fade-in shadow-fade">
-            <h3>Pinaka: Loop Acceleration</h3>
-            <small>Oct&nbsp;2019 · Program verification</small>
+            <div class="project-links">
+              <a
+                href="https://github.com/TIFitis/loop_acceleration"
+                target="_blank"
+                rel="noopener"
+                >Pinaka source</a
+              >
+              <a
+                href="https://sv-comp.sosy-lab.org/2020/results/results-verified/"
+                target="_blank"
+                rel="noopener"
+                >SV-COMP results</a
+              >
+            </div>
+          </article>
+          <article class="project-card" data-theme="compilers">
+            <h3 id="cool">COOL Compiler</h3>
+            <small><time datetime="2019-08">Aug&nbsp;2019</time></small>
             <p>
-              Added a loop-acceleration module for Pinaka, a symbolic-execution
-              based C verifier used in SV-COMP. The module targets faster
-              counterexample discovery for loops that simulate polynomial
-              functions.
+              For my Advanced Compiler Design course, I designed and built
+              a compiler that translates COOL programs into LLVM IR.
             </p>
-            <a
-              href="https://github.com/TIFitis/loop_acceleration"
-              aria-label="Project source link"
-              target="_blank"
-              rel="noopener"
-              >Source</a
-            >
-            <a
-              href="https://sv-comp.sosy-lab.org/2020/results/results-verified/"
-              target="_blank"
-              rel="noopener"
-              >SV-COMP</a
-            >
-          </div>
-          <!-- Project 7 -->
-          <div class="project-card fade-in shadow-fade">
-            <h3>LLVM2GOTO</h3>
-            <small>Sep&nbsp;2019</small>
+          </article>
+          <article class="project-card" data-theme="verification">
+            <h3 id="sat-solvers">SAT Solvers</h3>
+            <small><time datetime="2019-03">Mar&nbsp;2019</time></small>
             <p>
-              Created a tool to translate LLVM IR to CBMC‑GOTO. This allows
-              verification of programs that have LLVM front‑ends by translating
-              their IR into GOTO IR and verifying them with CBMC.
+              For my Constraint Programming course, I built DPLL, CDCL and
+              MaxSAT solvers using MOMS, lazy data structures and watched
+              literals.
             </p>
-            <a
-              href="https://github.com/TIFitis/llvm2goto"
-              aria-label="Project source link"
-              target="_blank"
-              rel="noopener"
-              >Source</a
-            >
-          </div>
-          <!-- Project 8 -->
-          <div class="project-card fade-in shadow-fade">
-            <h3>COOL Compiler</h3>
-            <small>Aug&nbsp;2019</small>
+            <div class="project-links">
+              <a
+                href="https://github.com/TIFitis/constraint-programming"
+                target="_blank"
+                rel="noopener"
+                >SAT solver source</a
+              >
+            </div>
+          </article>
+          <article class="project-card" data-theme="verification">
+            <h3 id="thin-slicing">Thin Slicing in GOTO</h3>
+            <small><time datetime="2018-11">Nov&nbsp;2018</time></small>
             <p>
-              Designed and implemented a compiler for the COOL language to
-              generate LLVM IR as part of the Advanced Compiler Design course
-              project.
+              I implemented thin slicing in CBMC-GOTO to make large programs
+              easier to debug by showing only the relevant code.
             </p>
-          </div>
-          <!-- Project 9 -->
-          <div class="project-card fade-in shadow-fade">
-            <h3>SAT Solvers</h3>
-            <small>Mar&nbsp;2019</small>
+          </article>
+          <article class="project-card" data-theme="systems">
+            <h3 id="mutex">Hybrid Mutual Exclusion</h3>
+            <small><time datetime="2018-11">Nov&nbsp;2018</time></small>
             <p>
-              Implemented DPLL, CDCL, and MaxSAT solvers with various heuristics
-              and techniques such as MOMS, lazy data structures, and watch
-              literals as part of the Constraint Programming course project.
+              I combined Raymond’s and Maekawa’s distributed mutual exclusion
+              algorithms, switching between them based on load, latency and
+              throughput.
             </p>
-            <a
-              href="https://github.com/TIFitis/constraint-programming"
-              aria-label="Project source link"
-              target="_blank"
-              rel="noopener"
-              >Source</a
-            >
-          </div>
-          <!-- Project 10 -->
-          <div class="project-card fade-in shadow-fade">
-            <h3>Hybrid Mutual Exclusion</h3>
-            <small>Nov&nbsp;2018</small>
+            <div class="project-links">
+              <a
+                href="https://github.com/TIFitis/Distributed-Computing"
+                target="_blank"
+                rel="noopener"
+                >Algorithm source</a
+              >
+            </div>
+          </article>
+          <article class="project-card" data-theme="systems">
+            <h3 id="bitcoin-wallet">Bitcoin Wallet</h3>
+            <small><time datetime="2018-10">Oct&nbsp;2018</time></small>
             <p>
-              Implemented a hybrid mutual exclusion algorithm for distributed
-              systems by combining Raymond’s and Maekawa’s algorithms,
-              multiplexing between them based on load, latency, and throughput.
+              For my Blockchain Theory &amp; Practice course, I built a wallet
+              that creates and manages Bitcoin addresses with single-signature
+              and multisignature authorisation.
             </p>
-            <a
-              href="https://github.com/TIFitis/Distributed-Computing"
-              aria-label="Project source link"
-              target="_blank"
-              rel="noopener"
-              >Source</a
-            >
-          </div>
-          <!-- Project 11 -->
-          <div class="project-card fade-in shadow-fade">
-            <h3>Thin Slicing in GOTO</h3>
-            <small>Nov&nbsp;2018</small>
-            <p>
-              Implemented thin‑slicing in CBMC‑GOTO to aid debugging of large
-              programs by presenting only relevant sections of code, improving
-              focus and efficiency.
-            </p>
-          </div>
-          <!-- Project 12 -->
-          <div class="project-card fade-in shadow-fade">
-            <h3>Bitcoin Wallet</h3>
-            <small>Oct&nbsp;2018</small>
-            <p>
-              Developed a Bitcoin wallet application capable of creating and
-              managing BTC addresses with support for single and multisig
-              authorization. Completed for the Blockchain Theory &amp; Practice
-              course.
-            </p>
-            <a
-              href="https://github.com/TIFitis/BTC-Project"
-              aria-label="Project source link"
-              target="_blank"
-              rel="noopener"
-              >Source</a
-            >
-          </div>
+            <div class="project-links">
+              <a
+                href="https://github.com/TIFitis/BTC-Project"
+                target="_blank"
+                rel="noopener"
+                >Wallet source</a
+              >
+            </div>
+          </article>
         </div>
       </section>
 
-      <!-- Contact section -->
-      <section id="contact" class="panel contact">
-        <h2>Get in touch</h2>
+      <section id="contact" class="contact">
+        <div class="contact-info">
+          <h2>Get in touch</h2>
+          <p>
+            I’m always happy to chat about compilers, open source or
+            interesting systems problems.
+          </p>
+          <a href="mailto:akash@akashb.me">akash@akashb.me</a>
+          <div class="social-icons">
+            <!-- GitHub Icon -->
+            <a
+              href="https://github.com/TIFitis"
+              target="_blank"
+              rel="noopener"
+              aria-label="GitHub"
+            >
+              <svg
+                aria-hidden="true"
+                width="24"
+                height="24"
+                viewBox="0 0 496 512"
+                fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  id="github-icon"
+                  d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8z"
+                />
+              </svg>
+            </a>
+            <!-- LinkedIn Icon -->
+            <a
+              href="https://www.linkedin.com/in/akashbanerjeeab/"
+              target="_blank"
+              rel="noopener"
+              aria-label="LinkedIn"
+            >
+              <svg
+                aria-hidden="true"
+                width="24"
+                height="24"
+                viewBox="0 0 448 512"
+                fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  id="linkedin-icon"
+                  d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
         <form
           action="mailto:akash@akashb.me"
           method="POST"
           enctype="text/plain"
-          class="contact-form fade-in"
+          class="contact-form"
+          aria-label="Email Akash"
+          aria-describedby="form-hint"
         >
-          <input type="text" name="name" placeholder="Name" required />
-          <input type="email" name="email" placeholder="Email" required />
-          <textarea
-            name="message"
-            rows="5"
-            placeholder="Message"
-            required
-          ></textarea>
-          <button type="submit">Send Message</button>
+          <p id="form-hint">
+            All fields are required. You’ll review and send your message in your email app.
+          </p>
+          <label for="contact-name">Name</label>
+          <input id="contact-name" type="text" name="name" autocomplete="name" placeholder="Your name" required />
+          <label for="contact-email">Email</label>
+          <input id="contact-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" rows="5" placeholder="What would you like to discuss?" required></textarea>
+          <button class="button primary" type="submit">Continue to email</button>
         </form>
-        <div class="contact-info fade-in">
-          <div class="address">
-            <h3>Address</h3>
-            <p>
-              United Kingdom
-            </p>
-          </div>
-          <div class="email">
-            <h3>Email</h3>
-            <p><a href="mailto:akash@akashb.me">akash@akashb.me</a></p>
-          </div>
-          <div class="social">
-            <h3>Social</h3>
-            <div class="social-icons">
-              <!-- Twitter Icon -->
-              <a
-                href="https://x.com/akashbanerjeeab"
-                target="_blank"
-                aria-label="Twitter"
-              >
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 512 512"
-                  fill="currentColor"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.583 298.558-298.558 298.558-59.452 0-114.68-17.219-161.137-47.106 8.447.974 16.568 1.299 25.34 1.299 49.055 0 94.213-16.568 130.274-44.832-46.132-.975-84.792-31.188-98.112-72.772 6.498.974 12.995 1.624 19.818 1.624 9.421 0 18.843-1.3 27.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969 7.797 30.214 12.67 47.431 13.319-28.264-18.843-46.781-51.005-46.781-87.391 0-19.492 5.197-37.36 14.294-52.954 51.655 63.675 129.3 105.258 216.365 109.807-1.624-7.797-2.599-15.918-2.599-24.04 0-57.828 46.782-104.934 104.934-104.934 30.213 0 57.502 12.67 76.67 33.137 23.715-4.548 46.456-13.32 66.599-25.34-7.798 24.366-24.366 44.833-46.132 57.827 21.117-2.273 41.584-8.122 60.426-16.243-14.292 20.791-32.161 39.308-52.628 54.253z"
-                  />
-                </svg>
-              </a>
-              <!-- GitHub Icon -->
-              <a
-                href="https://github.com/TIFitis"
-                target="_blank"
-                aria-label="GitHub"
-              >
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 496 512"
-                  fill="currentColor"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8z"
-                  />
-                </svg>
-              </a>
-              <!-- LinkedIn Icon -->
-              <a
-                href="https://www.linkedin.com/in/akashbanerjeeab/"
-                target="_blank"
-                aria-label="LinkedIn"
-              >
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 448 512"
-                  fill="currentColor"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"
-                  />
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-        <footer class="footer">
-          <p>&copy;&nbsp;Akash&nbsp;Banerjee&nbsp;2026</p>
-        </footer>
       </section>
     </main>
+    <footer class="footer">
+      <p>&copy;&nbsp;Akash&nbsp;Banerjee&nbsp;2026</p>
+      <a href="#home">Back to top ↑</a>
+    </footer>
 
-    <!-- Scripts -->
+    <dialog id="simba-photo" aria-labelledby="simba-title" closedby="any">
+      <div class="photo-header">
+        <h2 id="simba-title">In memory of Simba</h2>
+        <button type="button" aria-label="Close photo" autofocus>
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 6 12 12M6 18 18 6" />
+          </svg>
+        </button>
+      </div>
+      <img src="images/simba-960.webp" width="960" height="959" loading="lazy"
+        alt="Simba, a black and tan dog, looking to the side in the sunlight." />
+    </dialog>
+
+    <!-- A decorative, single-use overlay. Project text and links stay in the page. -->
+    <template id="project-terminal">
+      <div class="terminal" aria-hidden="true">
+        <div class="terminal-bar">
+          <svg width="18" height="15" viewBox="0 0 18 15">
+            <path fill="#288bce" d="M1 2.5A1.5 1.5 0 0 1 2.5 1H7l2 2h6.5A1.5 1.5 0 0 1 17 4.5V13H1z" />
+            <rect x="1" y="4.5" width="16" height="9.5" rx="1.5" fill="#65baf2" />
+          </svg>
+          projects — zsh <span>— 38×1</span>
+        </div>
+        <div class="terminal-line">
+          <span class="terminal-command"><b>open</b> ./<span></span></span>
+        </div>
+      </div>
+    </template>
     <script src="script.js"></script>
   </body>
 </html>

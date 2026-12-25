@@ -1,233 +1,120 @@
-% -- Encoding UTF-8 without BOM
-
-\ProvidesClass{cv-style}[2015/02/27 CV class]
+% Akash Banerjee's CV. XeLaTeX uses only the fonts bundled in fonts/.
 \NeedsTeXFormat{LaTeX2e}
-
-\DeclareOption{espanol}{\def\@cv@espanol{}}
-\DeclareOption{print}{\def\@cv@print{}}
-\DeclareOption*{%
-  \PassOptionsToClass{\CurrentOption}{article}%
-}
+\ProvidesClass{cv-style}[2026/12/25 Two-page curriculum vitae]
+\newif\ifcvprint
+\DeclareOption{print}{\cvprinttrue}
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{article}}
 \ProcessOptions\relax
 \LoadClass{article}
 
-%----------------------------------------------------------------------------------------
-% Colors %
-%----------------------------------------------------------------------------------------
-
+\RequirePackage[left=10mm,right=12mm,top=24mm,bottom=15mm,footskip=8mm,nohead]{geometry}
+\RequirePackage{fontspec}
 \RequirePackage{xcolor}
+\RequirePackage{eso-pic}
+\RequirePackage{hyperref}
+\setmainfont{Roboto-Regular}[
+  Path=fonts/, Extension=.ttf, Ligatures=TeX,
+  BoldFont=RobotoCondensed-Bold, ItalicFont=Roboto-LightItalic]
+\newfontfamily\thinfont{Roboto-Thin}[Path=fonts/,Extension=.ttf]
 
-\definecolor{white}{RGB}{255,255,255}
-
-\definecolor{darkgray}{HTML}{333333}
-\definecolor{gray}{HTML}{4D4D4D}
-\definecolor{lightgray}{HTML}{999999}
-
-\definecolor{blue}{HTML}{66D9EE}
-\definecolor{red}{HTML}{FA2772}
-\definecolor{orange}{HTML}{FE9720}
-\definecolor{green}{HTML}{A7E22E}
-\definecolor{purple}{HTML}{9358FE}
-\definecolor{aquamarine}{HTML}{36AF90}
-
-\definecolor{date}{HTML}{A4A4A4}
-
-\ifdefined\@cv@print
-  \colorlet{blue}{gray}
-  \colorlet{red}{gray}
-  \colorlet{orange}{gray}
-  \colorlet{green}{gray}
-  \colorlet{purple}{gray}
-  \colorlet{aquamarine}{gray}
-  \colorlet{fillheader}{white}
-  \colorlet{header}{gray}
-\else
-  \colorlet{fillheader}{gray}
-  \colorlet{header}{white}
+\definecolor{banner}{HTML}{303944}
+\definecolor{ink}{HTML}{202C3B}
+\definecolor{body}{HTML}{242F3B}
+\definecolor{meta}{HTML}{203246}
+\definecolor{link}{HTML}{063E73}
+\definecolor{line}{HTML}{CBD6DD}
+\definecolor{blue}{HTML}{005468}
+\definecolor{rose}{HTML}{B1295A}
+\definecolor{orange}{HTML}{A94F0B}
+\definecolor{green}{HTML}{207254}
+\ifcvprint
+  \colorlet{banner}{white}
+  \colorlet{ink}{black}
+  \colorlet{body}{black}
+  \colorlet{link}{black}
+  \colorlet{meta}{black!80}
+  \colorlet{blue}{black}
+  \colorlet{rose}{black}
+  \colorlet{orange}{black}
+  \colorlet{green}{black}
 \fi
-\colorlet{textcolor}{gray}
-\colorlet{headercolor}{gray}
-
-%----------------------------------------------------------------------------------------
-% Fonts %
-%----------------------------------------------------------------------------------------
-
-\RequirePackage[quiet]{fontspec}
-\RequirePackage[math-style=TeX]{unicode-math}
-
-\newfontfamily\bodyfont{Roboto-Regular}[Path=fonts/]
-\newfontfamily\bodyfontit{Roboto-LightItalic}[Path=fonts/]
-\newfontfamily\thinfont{Roboto-Thin}[Path=fonts/]
-\newfontfamily\headingfont{RobotoCondensed-Bold}[Path=fonts/]
-
-\defaultfontfeatures{Mapping=tex-text}
-\setmainfont[Mapping=tex-text, Color=textcolor, Path = fonts/]{Roboto-Light}
-
-\newcommand{\italica}[1]{%
-    {\color{gray}\bodyfontit #1}%
-}
-
-%----------------------------------------------------------------------------------------
-% Header %
-%----------------------------------------------------------------------------------------
-
-\RequirePackage{tikz}
-
-\newcommand{\header}[2]{%
-  \begin{tikzpicture}[remember picture,overlay]
-    \node [rectangle, fill=fillheader, anchor=north, minimum width=\paperwidth, minimum height=1.85cm] (box) at (current page.north){};
-    \node [anchor=north] (name) at ([yshift=-0.18cm]box.north) {%
-      \fontsize{34pt}{42pt}\color{header}%
-      {\thinfont #1}{\bodyfont #2}
-    };
-  \end{tikzpicture}
-  \vspace{0.85cm}
-  \vspace{-2\parskip}
-}
-
-%----------------------------------------------------------------------------------------
-%	Last updated command %
-%----------------------------------------------------------------------------------------
-
-\RequirePackage[absolute,overlay]{textpos}
-\RequirePackage{polyglossia}
-
-\newcommand{\sethyphenation}[3][]{%
-  \sbox0{\begin{otherlanguage}[#1]{#2}
-    \hyphenation{#3}\end{otherlanguage}}}
-%\sethyphenation[<options>]{<language>}{<list of words separated by spaces>}
-
-\ifdefined\@cv@espanol
-  \setdefaultlanguage{spanish}
-  \def\lastupdatedtext{Última Actualización el}
-\else
-  \setdefaultlanguage[variant=british]{english}
-  \def\lastupdatedtext{Last Updated on}
-\fi
-
-\setlength{\TPHorizModule}{0.01\paperwidth}
-\setlength{\TPVertModule}{0.01\paperwidth}
-
-\newcommand{\lastupdated}{
-  \begin{textblock}{35}(63, 0.5)
-    \raggedleft
-    \fontsize{8pt}{10pt}\color{date}\thinfont
-    \lastupdatedtext{} \today
-  \end{textblock}}
-
-%----------------------------------------------------------------------------------------
-% Structure %
-%----------------------------------------------------------------------------------------
-\RequirePackage{parskip}
-
-\newcounter{colorCounter}
-\def\@sectioncolor#1#2#3{%
-  {%
-    \color{%
-      \ifcase\value{colorCounter}%
-        blue\or%
-        red\or%
-        orange\or%
-        green\or%
-        purple\or%
-        aquamarine\or%
-        red\else%
-        headercolor\fi%
-    } #1#2#3%
-  }%
-  \stepcounter{colorCounter}%
-}
-
-\renewcommand{\section}[1]{
-  {\par\vspace{\parskip}
-  {%
-    \LARGE\headingfont\color{headercolor}%
-    \@sectioncolor #1%
-  }
-  \par\vspace{\parskip}}
-}
-
-\renewcommand{\subsection}[2]{
-  \par\vspace{.5\parskip}%
-  \Large\headingfont\color{headercolor} #2%
-  \par\vspace{.25\parskip}%
-}
-
-\newcommand{\jobtitle}[1]{%
-    {\color{gray}\bodyfontit #1}%
-}
-
-\pagestyle{empty}
-
-%----------------------------------------------------------------------------------------
-% List environment %
-%----------------------------------------------------------------------------------------
-
-\setlength{\tabcolsep}{0pt}
-\newenvironment{entrylist}{%
-  \begin{tabular*}{\textwidth}{p{2.05cm}@{\hspace{0.2cm}}l}
-}{%
-  \end{tabular*}
-}
-\renewcommand{\bfseries}{\headingfont\color{headercolor}}
-\newcommand{\entry}[4]{%
-  {\footnotesize #1}&\parbox[t]{11.85cm}{%
-    \raggedright%
-    \textbf{#2}%
-    \hfill%
-    {\footnotesize\addfontfeature{Color=lightgray} #3}\\%
-    #4\vspace{\parsep}%
-  }\\}
-\newcommand{\headlineentry}[4]{%
-  {\footnotesize #1}&\parbox[t]{11.85cm}{%
-    \raggedright%
-    #2%
-    \hfill%
-    {\footnotesize\addfontfeature{Color=lightgray} #3}\\%
-    #4\vspace{\parsep}%
-  }\\}
-\newcommand{\headlineonly}[3]{%
-  {\footnotesize #1}&\parbox[t]{11.85cm}{%
-    \raggedright%
-    #2%
-    \hfill%
-    {\footnotesize\addfontfeature{Color=lightgray} #3}%
-  }\\}
-
-%----------------------------------------------------------------------------------------
-% Side block %
-%----------------------------------------------------------------------------------------
-
-\setlength{\TPHorizModule}{1cm}
-\setlength{\TPVertModule}{1cm}
-\newenvironment{aside}{%
-  \let\oldsection\section
-  \renewcommand{\section}[1]{
-    \par\vspace{\baselineskip}{\Large\headingfont\color{headercolor} ##1}
-  }
-  \begin{textblock}{4.2}(0.8, 2.58)
-  \begin{flushright}
-  \obeycr
-}{%
-  \restorecr
-  \end{flushright}
-  \end{textblock}
-  \let\section\oldsection
-}
-
-%----------------------------------------------------------------------------------------
-% Other tweaks %
-%----------------------------------------------------------------------------------------
-
-\RequirePackage[left=5.6cm,top=1cm,right=1cm,bottom=1cm,nohead,nofoot]{geometry}
-\RequirePackage[colorlinks = false,
-            pdfborder = {0 0 0},
-            linkcolor = blue,
-            urlcolor  = blue,
-            citecolor = blue,
-            anchorcolor = blue]{hyperref}
 \hypersetup{
-    pdftitle=CV \textbar{} Akash Banerjee,
-    pdfauthor=Akash Banerjee,
-    pdfsubject=CV%
-    }
+  pdftitle={CV | Akash Banerjee},pdfauthor={Akash Banerjee},
+  pdfsubject={Compiler engineering, LLVM, MLIR and OpenMP GPU offload},
+  pdflang={en-GB}, unicode=true, bookmarksopen=true,
+  colorlinks=true,urlcolor=link,linkcolor=link,breaklinks=true
+}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\newlength{\railwidth}
+\setlength{\railwidth}{40mm}
+\newlength{\railgap}
+\setlength{\railgap}{6mm}
+\newlength{\dategap}
+\setlength{\dategap}{2mm}
+\newlength{\datewidth}
+\setlength{\datewidth}{27.8mm}
+\newcommand{\cvbody}{\fontsize{10.6pt}{14.5pt}\selectfont\color{body}}
+\newcommand{\cvmeta}{\fontsize{10.4pt}{13.9pt}\selectfont\color{meta}}
+\AtBeginDocument{\cvbody\raggedright}
+\raggedbottom
+
+% Original split-weight name banner. The optional print style saves ink.
+\newcommand{\header}[2]{%
+  \AddToShipoutPictureBG*{\AtPageUpperLeft{%
+    \put(0,-\LenToUnit{19mm}){\color{banner}\rule{\paperwidth}{19mm}}%
+    \put(0,-\LenToUnit{13.2mm}){\makebox[\paperwidth][c]{%
+      \ifcvprint\color{ink}\else\color{white}\fi
+      \fontsize{34pt}{40pt}\selectfont{\thinfont #1}#2}}%
+  }}%
+}
+\newcommand{\divider}[2]{%
+  \AddToShipoutPictureBG*{\AtPageUpperLeft{%
+    \put(\LenToUnit{53mm},-\LenToUnit{#2}){\color{line}\rule{.55pt}{\dimexpr#2-#1\relax}}%
+  }}%
+}
+\newenvironment{aside}{%
+  \begin{minipage}[t]{\railwidth}\vspace{0pt}\raggedleft
+  \fontsize{10.3pt}{13.9pt}\selectfont\color{body}%
+}{\par\end{minipage}\hspace{\railgap}\ignorespaces}
+\newenvironment{maincolumn}{%
+  \begin{minipage}[t]{\dimexpr\linewidth-\railwidth-\railgap\relax}%
+  \vspace{0pt}\raggedright\cvbody
+}{\par\end{minipage}\par}
+\newcommand{\sideheading}[1]{%
+  \par\pdfbookmark[1]{#1}{side.\thesection}\stepcounter{section}%
+  {\fontsize{15pt}{17pt}\selectfont\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\skill}[2]{\par\textbf{\color{blue}#1}\par #2\par}
+
+% Keep the original three-letter accent in each heading.
+\newcommand{\cvsection}[3]{%
+  \par\stepcounter{section}\pdfbookmark[1]{#2#3}{sec.\thesection}%
+  {\fontsize{17.6pt}{20pt}\selectfont\bfseries\color{ink}{\color{#1}#2}#3\par}%
+  \nobreak\vspace{5pt}}
+\newcommand{\cvtitle}[1]{{\fontsize{11.8pt}{14pt}\selectfont\bfseries\color{ink}#1}}
+\newcommand{\meta}[1]{\hfill{\cvmeta #1}}
+\newcommand{\cvrow}[2]{%
+  \par\noindent
+  \begin{minipage}[t]{\dimexpr\datewidth-\dategap\relax}%
+    \ifnum\value{page}=1\raggedright\else\raggedleft\fi\cvmeta\rule{0pt}{9.4pt}#1%
+  \end{minipage}\hspace{\dategap}%
+  \begin{minipage}[t]{\dimexpr\linewidth-\datewidth\relax}%
+    \raggedright\cvbody\rule{0pt}{9.4pt}#2%
+  \end{minipage}\par}
+\newlength{\projectgap}
+\setlength{\projectgap}{9.6pt}
+\newcommand{\project}[4]{%
+  \cvrow{#1}{\cvtitle{#2}\meta{#3}\par #4}\vspace{\projectgap}}
+\newcommand{\continuation}{%
+  \newgeometry{left=10mm,right=12mm,top=12mm,bottom=15mm,footskip=8mm,nohead}%
+  \setlength{\datewidth}{\dimexpr\railwidth+\railgap\relax}%
+  \setlength{\dategap}{\railgap}%
+  \setlength{\projectgap}{6.25pt}%
+  \divider{12mm}{280mm}%
+  \noindent\hspace*{\datewidth}\begin{minipage}[t]{\dimexpr\linewidth-\datewidth\relax}
+    \cvsection{green}{Sel}{ected Technical Work (continued)}%
+  \end{minipage}\par}
+\def\@oddfoot{\cvmeta Akash Banerjee\hfil\thepage\enspace/\enspace\pageref*{cv-end}}
+\let\@evenfoot\@oddfoot

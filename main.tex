@@ -1,173 +1,121 @@
-% Build with XeLaTeX, then publish: latexmk -xelatex main.tex && cp main.pdf Akash_Banerjee_CV.pdf
+% Build with the bundled fonts from this directory.
+% latexmk -xelatex -jobname=Akash_Banerjee_CV main.tex
 \documentclass[a4paper]{cv-style}
 
-\usepackage{enumitem}
-\usepackage{fontawesome5}
-\setlist[itemize]{leftmargin=1.1em,itemsep=0.08em,topsep=0.18em,parsep=0pt}
-\sethyphenation[variant=british]{english}{OpenMP LLVM Flang AMDGPU}
+\newcommand{\llvmpr}[2]{\href{https://github.com/llvm/llvm-project/pull/#1}{#2}}
+\newcommand{\llvmcommit}[2]{\href{https://github.com/llvm/llvm-project/commit/#1}{#2}}
 
 \begin{document}
-
-\header
-  {Akash }{Banerjee}
-
+\header{Akash }{Banerjee}
+\divider{24mm}{280mm}
 \begin{aside}
-\section{Contact}
-\leavevmode{\Large \href{https://akashb.me/}{\faIcon{globe}} \quad \href{mailto:akash@akashb.me}{\faIcon{envelope}} \quad \href{https://github.com/TIFitis}{\faIcon{github}} \quad \href{https://www.linkedin.com/in/akashbanerjeeab/}{\faIcon{linkedin}}}
-~
-\section{Core Stack}
-\textbf{Languages}
-C++17/20, C, Python
-Fortran-facing compiler work
-~
-\textbf{Compiler infrastructure}
-LLVM, MLIR, Flang
-FIR, LLVM IR
-OpenMPIRBuilder
-~
-\textbf{Systems}
-Linux/UNIX
-AMDGPU offload
-ROCm-facing runtime interfaces
-Host/device data movement
-~
-\textbf{Engineering}
-Low-level debugging
-Generated-code correctness
-Memory lifetime
-ABI/lowering correctness
-Regression testing
-CI/CD, Git
-GDB, LLDB
-\section{Education}
-M.Tech., CSE
-IIT Hyderabad
-9.50/10, 2021
-~
-B.Tech., CSE
-RERF, Kolkata
-8.37/10, 2017
-\end{aside}
+  \sideheading{Contact}
+  \begingroup\fontsize{10.4pt}{16pt}\selectfont
+  \href{https://akashb.me/}{akashb.me}\\
+  \href{mailto:akash@akashb.me}{akash@akashb.me}\\
+  \href{https://github.com/TIFitis}{GitHub · TIFitis}\\
+  \href{https://www.linkedin.com/in/akashbanerjeeab/}{LinkedIn}\par\endgroup
+  \par\vspace{15pt}
+  \sideheading{Core Stack}
+  \skill{Languages}{C++17/20, C, Python\\Compiler development for Fortran}
+  \vspace{9pt}
+  \skill{Compiler infrastructure}{LLVM, MLIR, Flang\\FIR, LLVM IR\\OpenMP\\OpenMPIRBuilder}
+  \vspace{9pt}
+  \skill{Systems}{Linux/UNIX\\AMDGPU offload\\ROCm runtime interfaces\\Host/device data movement}
+  \vspace{9pt}
+  \skill{Engineering}{Low-level debugging\\Generated-code correctness\\Memory lifetime\\ABI and IR lowering\\Regression testing\\CI/CD, Git\\GDB, LLDB}
+  \vspace{15pt}
+  \sideheading{Education}
+  \skill{M.Tech.}{Computer Science and Engineering\\IIT Hyderabad\\2019--2021\\9.50/10 CGPA}
+  \vspace{9pt}
+  \skill{B.Tech.}{Computer Science and Engineering\\RERF, Kolkata\\2017\\8.37/10}
+\end{aside}%
+\begin{maincolumn}
+  \cvsection{blue}{Pro}{file}
+  I’m a compiler engineer at AMD working on LLVM, MLIR and Flang. I build OpenMP support for running Fortran programs on AMD GPUs, from lowering directives to managing how data moves between host and device.
+  \par\vspace{12pt}
 
-\section{Profile}
-\begingroup\raggedright
-Compiler engineer at AMD working on LLVM, MLIR, Flang, OpenMP target offload and AMDGPU code generation. I build correctness-critical compiler infrastructure where language semantics, IR lowering, runtime interfaces, memory lifetime and host/device data movement meet.
+  \cvsection{rose}{Exp}{erience}
+  \cvrow{2026--Present}{\cvtitle{Member of Technical Staff} at \href{https://www.amd.com/en}{AMD}\meta{United Kingdom}}
+  \vspace{4pt}
+  \cvrow{2022--2026}{\cvtitle{Senior Compiler Engineer} at \href{https://www.amd.com/en}{AMD}\meta{United Kingdom}\par
+    Developed OpenMP lowering and runtime calls in LLVM and added regression tests. Received multiple \textbf{AMD Spotlight Awards} and an \textbf{AMD~Executive~Award}.}
+  \vspace{7pt}
+  \cvrow{2021--2022}{\cvtitle{Graphics Compiler Engineer}\meta{Kings Langley, UK}\par
+    \href{https://imaginationtech.com/}{Imagination Technologies}\par
+    Developed C++ code generation for a proprietary graphics compiler. Traced correctness and performance issues through IR transformations, backend lowering and target-specific execution.}
+  \vspace{12pt}
 
-My recent work includes upstream LLVM changes for OpenMP data mapping, declare mappers, Fortran descriptor handling, GPU offload correctness, AMDGPU complex math lowering and runtime-facing code generation. I enjoy debugging subtle production compiler/runtime failures, designing maintainable abstractions in large C++ codebases, and turning complex specifications into robust generated code.
-\par\endgroup
+  \cvsection{orange}{Pub}{lication}
+  \cvrow{Nov 2025}{%
+    \cvtitle{Implementing OpenMP Offload Support in the AMD Next Generation Fortran Compiler}\par
+    Dominik Adamski, Sergio Afonso, \textbf{Akash Banerjee}, et al.\par
+    SC~'25 Workshops, ACM, pp.~1028--1038.\par
+    \href{https://doi.org/10.1145/3731599.3767478}{DOI 10.1145/3731599.3767478}}
+  \vspace{12pt}
 
-\section{Experience}
+  \cvsection{green}{Sel}{ected Technical Work}
+  \project{Sep--Dec 2026}{OpenMP Transfer Packing \& Sizing}{}{%
+    Packed eligible scalar fields of Fortran derived types into \llvmpr{219488}{one AMDGPU transfer}. In a \href{https://github.com/llvm/llvm-project/pull/219488\#issuecomment-5457410867}{local test} motivated by VASP, packing took about 24~µs vs.\ 377~µs for coalescing contiguous fields. Proposed including ABI padding in map sizes (\llvmpr{251584}{\#251584}, open).}
 
-\begin{entrylist}
-\headlineonly
-  {2026--Present}
-  {\textbf{Member of Technical Staff} at \href{https://www.amd.com/en}{AMD}}
-  {United Kingdom}
-\headlineentry
-  {2022--2026}
-  {\textbf{Senior Compiler Engineer} at \href{https://www.amd.com/en}{AMD}}
-  {United Kingdom}
-  {\begin{itemize}
-    \item Upstream LLVM contributor working across Flang, MLIR, OpenMP dialect lowering, FIR-to-LLVM conversion, LLVM IR translation, OpenMPIRBuilder and AMDGPU offload.
-    \item Built end-to-end OpenMP target offload infrastructure for Flang/MLIR, including target regions, target data, target enter data, target exit data, map metadata generation and runtime-call lowering.
-    \item Designed and implemented OpenMP data-mapping support for Fortran, including user-defined declare mappers, implicit/default mappers, derived-type component mapping, allocatable mappings and nested component handling.
-    \item Fixed correctness-critical offload bugs involving Fortran descriptors, pointer captures, partial maps, recursive mapper emission, mapper symbol lookup, USM semantics and host/device data lifetime.
-    \item Added diagnostics for unsafe target-data mappings involving local Fortran descriptors, preventing misleading GPU offload code when device-side mappings could outlive host stack descriptors.
-    \item Fixed GPU offload crashes for dynamically-sized private arrays by routing boxed array privates through heap allocation with matching cleanup, avoiding runtime-sized scratch allocations captured across GPU callback boundaries.
-    \item Added AMDGPU complex-type and complex-math lowering support across MLIR, ROCDL and Flang, including complex argument/return handling, \texttt{complex.powi}, \texttt{cpow} conversion and a Flang ConvertComplexPow pass.
-    \item Upstreamed changes directly to llvm-project main through public review, with regression tests and cross-project coordination across Flang, MLIR, LLVM, OpenMP and ROCm-facing paths.
-  \end{itemize}
-  Recognition includes multiple \textbf{AMD Spotlight Awards} and an \textbf{AMD Executive Award}.}
-\headlineentry
-  {2021--2022}
-  {\textbf{Graphics Compiler Engineer} at \href{https://imaginationtech.com/}{Imagination Technologies}}
-  {Kings Langley, UK}
-  {\begin{itemize}
-    \item Developed and debugged C++ code-generation paths in a proprietary graphics compiler backend.
-    \item Worked on generated-code correctness, backend lowering behaviour and performance-sensitive compiler issues in a production graphics driver/compiler stack.
-    \item Investigated low-level compiler failures by reasoning across IR transformations, backend code generation and target-specific execution behaviour.
-  \end{itemize}}
-\headlineentry
-  {2019--2021}
-  {\textbf{M.Tech.} in Computer Science and Engineering -- 9.50/10 CGPA}
-  {IIT Hyderabad}
-  {\vspace{-0.15cm}}
-\end{entrylist}
+  \project{May 2025--\\Nov 2026}{Mapper Semantics, AUTOMAP \& Diagnostics}{}{%
+    Helped fix \llvmpr{140560}{mapper scoping} with Raghu Maddhipatla, allowing one default per type. Prevented duplicate \llvmpr{215639}{nested mappings}, helped fix \llvmpr{162501}{AUTOMAP} for allocatable arrays and clarified \llvmpr{244624}{descriptor lifetime warnings}.}
 
-\newpage
+  \project{Nov 2026}{Strided Fortran Array Updates}{}{%
+    Co-authored \llvmpr{235006}{Flang/MLIR} and \llvmpr{240503}{runtime fixes} so strided updates copy only selected elements and skip empty sections.}
 
-\section{Publication}
+  \project{Jun--Oct 2026}{GPU Loop Memory \& Synchronisation}{}{%
+    Co-authored fixes to \llvmpr{200841}{allocate and free runtime-sized private arrays} on the heap and \llvmpr{227735}{restore worksharing barriers} so even threads with no iterations synchronise.}
+\end{maincolumn}
 
-\begin{entrylist}
-\entry
-  {2025}
-  {Implementing OpenMP Offload Support in the AMD Next Generation Fortran Compiler}
-  {SC Workshops '25 / ACM}
-  {Co-authored paper describing the architecture and implementation of OpenMP target offload in LLVM Flang, including compiler lowering, runtime integration and AMDGPU offload support. \href{https://doi.org/10.1145/3731599.3767478}{ACM DOI}.}
-\end{entrylist}
+\continuation
+\project{Sep 2024--Dec 2025}{Fortran Data Mapping \& Device Pointers}{}{%
+  Lowered \llvmpr{151513}{AUTOMAP} and \llvmcommit{1fd1d634630754cc9b9c4b5526961d5856f64ff9}{inferred maps}. Added \llvmpr{140562}{default mappers} and \llvmpr{160766}{nested allocatable mapping}. Co-authored \llvmpr{101703}{device clause lowering} with Raghu Maddhipatla. Fixed \llvmpr{163258}{USM close mapping} for standalone C\_PTR and restored \llvmpr{170851}{is\_device\_ptr}.}
 
-\section{Selected Technical Work}
+\project{Jul--Sep 2025}{AMDGPU Complex-Type \& Math Lowering}{}{%
+  Added \llvmpr{144924}{complex arguments and results}, \llvmpr{144926}{ROCDL calls} and \llvmpr{153183}{complex power lowering} for AMD GPUs. Added MLIR's \llvmpr{158722}{complex.powi} for integer exponents. Wrote Flang's \llvmpr{158642}{ConvertComplexPow} runtime-call pass, skipped on AMDGPU.}
 
-\begin{entrylist}
-\entry
-  {2023--Present}
-  {OpenMP data mapping and declare mappers}
-  {\href{https://github.com/llvm/llvm-project/commits/main/?author=TIFitis}{LLVM upstream}}
-  {Designed and implemented major parts of OpenMP offload data mapping for Flang/MLIR, translating Fortran semantics, map clauses and derived-type mappings into runtime-facing metadata and generated code. Work includes explicit mappers, implicit/default mappers, nested derived types, allocatables and map-info finalisation.}
+\project{Nov 2024--Mar 2025}{End-to-End OpenMP Data Mapping}{}{%
+  Helped implement \llvmpr{117046}{declare mapper} in Flang and MLIR. Lowered \llvmpr{121001}{explicit mappers}, linked \llvmpr{131006}{default mappers} and translated mapper definitions into \llvmpr{124746}{LLVM IR}.}
 
-\entry
-  {2026}
-  {Offload correctness, descriptor lifetime and GPU memory handling}
-  {\href{https://github.com/llvm/llvm-project/commits/main/?author=TIFitis}{LLVM upstream}}
-  {Fixed correctness issues around Fortran descriptors, target-data lifetime, pointer/null handling and dynamically-sized GPU private arrays. Added diagnostics for unsafe local descriptor mappings and fixed GPU crashes caused by runtime-sized private arrays being captured across callback boundaries.}
+\project{Jun 2023--Dec 2024}{Reusable OpenMP Offload Code Generation}{}{%
+  Moved Clang's \llvmcommit{4a49226537abafc9b372ba8ef61d14a817a5226a}{target-data calls}, \llvmcommit{3401a5f7584a2f12a90a7538aee2ae37038c82a9}{mapping arrays} and descriptors, device pointer and address \llvmcommit{227012cbd71f7f55c9f28f561a069628a964a97a}{privatisation}, \llvmcommit{5d9ccd7a96930351519ccbe5f85b127faa0dda9a}{loop dispatch} helpers and \llvmpr{110001}{user-defined mapper} code generation into OpenMPIRBuilder. Co-authored the \llvmpr{80343}{GPU reduction migration} with Jan Leyonberg, who \llvmpr{133310}{reused it for MLIR teams reductions} in 2025.}
 
-\entry
-  {2025--2026}
-  {Mapper semantics and AUTOMAP}
-  {\href{https://github.com/llvm/llvm-project/commits/main/?author=TIFitis}{LLVM upstream}}
-  {Implemented and stabilised newer OpenMP mapping semantics including AUTOMAP, recursive mapper emission, partial-map handling, default mapper attachment rules, pointer-capture behaviour and inferred mappings for nested allocatable components. AUTOMAP work included parser support, MLIR lowering and an FIR conversion pass.}
+\project{Sep 2024}{Mapping Arrays with Runtime Bounds}{}{%
+  Used \llvmpr{107247}{runtime bounds} to map Fortran arrays of unknown size during LLVM lowering.}
 
-\entry
-  {2025}
-  {AMDGPU complex-type and math lowering}
-  {\href{https://github.com/llvm/llvm-project/commits/main/?author=TIFitis}{LLVM upstream}}
-  {Closed AMDGPU lowering gaps for complex-valued Fortran/OpenMP workloads, including complex function arguments and returns, MLIR complex-to-ROCDL conversion, \texttt{cpow}, \texttt{complex.powi} and a Flang ConvertComplexPow pass.}
+\project{Jan--Nov 2023}{OpenMP Target Data \& Region Isolation}{}{%
+  Added \llvmcommit{2cfbbfc06f2a655ccec297000bacb9a1104bedce}{target lowering} and helped implement \llvmcommit{0488ecb5696d93c3d149bab45268992a4744e668}{target data, enter data and exit data} across Flang, \llvmcommit{a536d3e40e088ab725c6d2e6c0b8ca21451b511c}{FIR-to-LLVM conversion} and \llvmcommit{2d373e4dc7e97b0b2d7022d8d04e64834204187c}{OpenMPIRBuilder}. \llvmcommit{fbaf2c6cf7b207145dbda0d1cbadd0b446a21199}{Isolated target regions} with explicit mapped inputs, linked them to \llvmcommit{72e2387c0528be72999beabf532e6929d3054e03}{LLVM values} and removed \llvmcommit{63752399f8323460f685c8431aae7269ea3f27a2}{early outlining}.}
 
-\entry
-  {2022--2024}
-  {Reusable OpenMP offload code generation}
-  {\href{https://github.com/llvm/llvm-project/commits/main/?author=TIFitis}{LLVM upstream}}
-  {Refactored OpenMP offload code generation from Clang-specific paths into reusable OpenMPIRBuilder infrastructure shared by Clang and MLIR-based frontends, covering target-data calls, mapping arrays, descriptors, GPU reductions, privatisation and mapper emission.}
+\project{Nov 2022}{Shared OpenMP Infrastructure}{}{%
+  Moved \llvmcommit{a3463a9f5cb0880357fd3e4c47ed4c2b09f0e6fc}{offload metadata loading} to OpenMPIRBuilder and reused its \llvmcommit{87f652d31f6dcb493e4e3290d694e52c092cecb1}{variable helper}.}
 
-\entry
-  {2021}
-  {Proteus: polymorphic compilation}
-  {IIT Hyderabad}
-  {Built a compiler-based side-channel mitigation using polymorphic compilation and execution, combining program transformation, low-level execution behaviour and security/performance trade-off analysis.}
+\project{2019--2022}{LL2GB (LLVM2GOTO)}{\href{https://github.com/TIFitis/llvm2goto}{Earlier work by Rasika Sapate · Guidance from Dr Saurabh Joshi}}{%
+  Extended the LLVM IR to CPROVER GOTO translator for CBMC with \href{https://github.com/TIFitis/llvm2goto/commit/3094f86cd66801999f7326b2670a59bd175fee20}{symbol utilities}, \href{https://github.com/TIFitis/llvm2goto/commit/5820ea683d7abc0f228fd141c3b221957b993f42}{switches and function pointers}. Updated it for \href{https://github.com/sbjoshi/llvm2goto/pull/45}{LLVM 14 and CBMC 5.54}.}
 
-\entry
-  {2020}
-  {LLVM branch-probability analysis}
-  {\href{https://llvm.org/devmtg/2020-04/talks.html\#Poster_89}{EuroLLVM poster}}
-  {Improved LLVM static branch-probability analysis to provide better profiling information to downstream optimisation passes, reporting speed-ups of up to 1.07x.}
+\project{Jun 2021}{Proteus: Polymorphic Compilation}{M.Tech. thesis, IIT Hyderabad}{%
+  Built a tool using polymorphic compilation and execution to mitigate a class of side-channel attacks. Studied the trade-off between security and runtime overhead.}
 
-\entry
-  {2019}
-  {Pinaka: loop acceleration}
-  {\href{https://github.com/TIFitis/loop_acceleration}{GitHub} / \href{https://sv-comp.sosy-lab.org/2020/results/results-verified/}{SV-COMP}}
-  {Added loop acceleration to Pinaka, a symbolic-execution based C verifier used in SV-COMP, targeting faster counterexample discovery for loops that simulate polynomial functions.}
+\project{Apr 2020}{BPI Enhancements}
+  {\href{https://github.com/TIFitis/BPI--llvm}{BPI source}\quad\href{https://llvm.org/devmtg/2020-04/talks.html\#Poster_89}{EuroLLVM poster}}
+  {Extended LLVM's Branch Probability Information pass with alias analysis for pointer comparisons and checks for repeated loads. Reported an average speed-up of 1.07×.}
 
-\entry
-  {2019}
-  {LLVM2GOTO}
-  {\href{https://github.com/TIFitis/llvm2goto}{GitHub}}
-  {Built a translator from LLVM IR to CPROVER GOTO programs, connecting LLVM frontends with CBMC-style verification workflows.}
+\project{Oct 2019}{Pinaka: Loop Acceleration}
+  {\href{https://github.com/TIFitis/loop_acceleration}{Pinaka source}\quad\href{https://sv-comp.sosy-lab.org/2020/results/results-verified/}{SV-COMP results}}
+  {Accelerated polynomial loops in Pinaka to find counterexamples in C programs.}
 
-\entry
-  {2019}
-  {SAT solvers}
-  {\href{https://github.com/TIFitis/constraint-programming}{GitHub}}
-  {Implemented DPLL, CDCL and MaxSAT solvers with common decision heuristics and efficient propagation techniques, including MOMS, lazy data structures and watched literals.}
-\end{entrylist}
+\project{Aug 2019}{COOL Compiler}{Advanced Compiler Design}
+  {Implemented a compiler that translates COOL programs into LLVM IR.}
 
+\project{Mar 2019}{SAT Solvers}{\href{https://github.com/TIFitis/constraint-programming}{SAT solver source}}
+  {Built DPLL, CDCL and MaxSAT with MOMS, lazy structures and watched literals.}
+
+\project{Nov 2018}{Thin Slicing in GOTO}{}{Implemented thin slicing in CBMC-GOTO to isolate code relevant to a bug.}
+
+\project{Nov 2018}{Hybrid Mutual Exclusion}{\href{https://github.com/TIFitis/Distributed-Computing}{Algorithm source}}
+  {Chose Raymond’s or Maekawa’s algorithm based on load, latency and throughput.}
+
+\project{Oct 2018}{Bitcoin Wallet}{\href{https://github.com/TIFitis/BTC-Project}{Wallet source}}
+  {Built a wallet for single-signature and multisignature Bitcoin addresses.}
+\label{cv-end}
 \end{document}
