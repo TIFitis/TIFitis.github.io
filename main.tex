@@ -7,13 +7,13 @@
 
 \begin{document}
 \header{Akash }{Banerjee}
-\divider{24mm}{280mm}
+\divider{19mm}{280mm}
 \begin{aside}
   \sideheading{Contact}
   \begingroup\fontsize{10.4pt}{16pt}\selectfont
   \href{https://akashb.me/}{akashb.me}\\
   \href{mailto:akash@akashb.me}{akash@akashb.me}\\
-  \href{https://github.com/TIFitis}{GitHub · TIFitis}\\
+  \href{https://github.com/TIFitis}{GitHub}\\
   \href{https://www.linkedin.com/in/akashbanerjeeab/}{LinkedIn}\par\endgroup
   \par\vspace{15pt}
   \sideheading{Core Stack}
@@ -28,38 +28,43 @@
   \sideheading{Education}
   \skill{M.Tech.}{Computer Science and Engineering\\IIT Hyderabad\\2019--2021\\9.50/10 CGPA}
   \vspace{9pt}
-  \skill{B.Tech.}{Computer Science and Engineering\\RERF, Kolkata\\2017\\8.37/10}
+  \skill{B.Tech.}{Computer Science and Engineering\\RERF, Kolkata\\2013--2017\\8.37/10 CGPA}
 \end{aside}%
 \begin{maincolumn}
   \cvsection{blue}{Pro}{file}
   I’m a compiler engineer at AMD working on LLVM, MLIR and Flang. I build OpenMP support for running Fortran programs on AMD GPUs, from lowering directives to managing how data moves between host and device.
-  \par\vspace{12pt}
+  \par\vspace{8pt}
 
   \cvsection{rose}{Exp}{erience}
-  \cvrow{2026--Present}{\cvtitle{Member of Technical Staff} at \href{https://www.amd.com/en}{AMD}\meta{United Kingdom}}
+  \cvrow{2026--Present}{\cvtitle{Member of Technical Staff} at \href{https://www.amd.com/en}{AMD}\meta{Cambridge, UK}}
   \vspace{4pt}
-  \cvrow{2022--2026}{\cvtitle{Senior Compiler Engineer} at \href{https://www.amd.com/en}{AMD}\meta{United Kingdom}\par
+  \cvrow{2022--2026}{\cvtitle{Senior Compiler Engineer} at \href{https://www.amd.com/en}{AMD}\meta{Cambridge, UK}\par
     Developed OpenMP lowering and runtime calls in LLVM and added regression tests. Received multiple \textbf{AMD Spotlight Awards} and an \textbf{AMD~Executive~Award}.}
   \vspace{7pt}
   \cvrow{2021--2022}{\cvtitle{Graphics Compiler Engineer}\meta{Kings Langley, UK}\par
     \href{https://imaginationtech.com/}{Imagination Technologies}\par
     Developed C++ code generation for a proprietary graphics compiler. Traced correctness and performance issues through IR transformations, backend lowering and target-specific execution.}
-  \vspace{12pt}
+  \vspace{8pt}
 
-  \cvsection{orange}{Pub}{lication}
+  \cvsection{orange}{Pub}{lications}
+  \cvrow{2026}{%
+    \cvtitle{Keeping Up the Pace:\\Growing AMD Flang’s OpenMP Offloading Ecosystem}\par
+    Dominik Adamski, Sergio Afonso Fumero, \textbf{Akash Banerjee}, et al.\par
+    SC26 · LLVM-HPC2026 · \href{https://sc26.supercomputing.org/proceedings/workshops/workshop_pages/ws_llvmf101.html}{Workshop archive}}
+  \vspace{7pt}
   \cvrow{Nov 2025}{%
-    \cvtitle{Implementing OpenMP Offload Support in the AMD Next Generation Fortran Compiler}\par
+    \cvtitle{Implementing OpenMP Offload Support in the\\AMD Next Generation Fortran Compiler}\par
     Dominik Adamski, Sergio Afonso, \textbf{Akash Banerjee}, et al.\par
     SC~'25 Workshops, ACM, pp.~1028--1038.\par
     \href{https://doi.org/10.1145/3731599.3767478}{DOI 10.1145/3731599.3767478}}
-  \vspace{12pt}
+  \vspace{8pt}
 
   \cvsection{green}{Sel}{ected Technical Work}
   \project{Sep--Dec 2026}{OpenMP Transfer Packing \& Sizing}{}{%
-    Packed eligible scalar fields of Fortran derived types into \llvmpr{219488}{one AMDGPU transfer}. In a \href{https://github.com/llvm/llvm-project/pull/219488\#issuecomment-5457410867}{local test} motivated by VASP, packing took about 24~µs vs.\ 377~µs for coalescing contiguous fields. Proposed including ABI padding in map sizes (\llvmpr{251584}{\#251584}, open).}
+    Packed eligible scalar fields of Fortran derived types into \llvmpr{219488}{one~AMDGPU~transfer}. In a \href{https://github.com/llvm/llvm-project/pull/219488\#issuecomment-5457410867}{local test} motivated by VASP, packing took about 24~µs vs.\ 377~µs for coalescing contiguous fields. Proposed including ABI padding in map sizes (\llvmpr{251584}{\#251584}, open).}
 
   \project{May 2025--\\Nov 2026}{Mapper Semantics, AUTOMAP \& Diagnostics}{}{%
-    Helped fix \llvmpr{140560}{mapper scoping} with Raghu Maddhipatla, allowing one default per type. Prevented duplicate \llvmpr{215639}{nested mappings}, helped fix \llvmpr{162501}{AUTOMAP} for allocatable arrays and clarified \llvmpr{244624}{descriptor lifetime warnings}.}
+    Helped fix \llvmpr{140560}{mapper scoping} with Raghu Maddhipatla, allowing one default per type. Prevented duplicate \llvmpr{215639}{nested mappings}, helped fix \llvmpr{162501}{AUTOMAP} for allocatable arrays and clarified \llvmpr{244624}{descriptor~lifetime~warnings}.}
 
   \project{Nov 2026}{Strided Fortran Array Updates}{}{%
     Co-authored \llvmpr{235006}{Flang/MLIR} and \llvmpr{240503}{runtime fixes} so strided updates copy only selected elements and skip empty sections.}
@@ -79,7 +84,7 @@
   Helped implement \llvmpr{117046}{declare mapper} in Flang and MLIR. Lowered \llvmpr{121001}{explicit mappers}, linked \llvmpr{131006}{default mappers} and translated mapper definitions into \llvmpr{124746}{LLVM IR}.}
 
 \project{Jun 2023--Dec 2024}{Reusable OpenMP Offload Code Generation}{}{%
-  Moved Clang's \llvmcommit{4a49226537abafc9b372ba8ef61d14a817a5226a}{target-data calls}, \llvmcommit{3401a5f7584a2f12a90a7538aee2ae37038c82a9}{mapping arrays} and descriptors, device pointer and address \llvmcommit{227012cbd71f7f55c9f28f561a069628a964a97a}{privatisation}, \llvmcommit{5d9ccd7a96930351519ccbe5f85b127faa0dda9a}{loop dispatch} helpers and \llvmpr{110001}{user-defined mapper} code generation into OpenMPIRBuilder. Co-authored the \llvmpr{80343}{GPU reduction migration} with Jan Leyonberg, who \llvmpr{133310}{reused it for MLIR teams reductions} in 2025.}
+  Moved Clang's \llvmcommit{4a49226537abafc9b372ba8ef61d14a817a5226a}{target-data calls}, \llvmcommit{3401a5f7584a2f12a90a7538aee2ae37038c82a9}{mapping arrays} and descriptors, device pointer and address \llvmcommit{227012cbd71f7f55c9f28f561a069628a964a97a}{privatisation}, \llvmcommit{5d9ccd7a96930351519ccbe5f85b127faa0dda9a}{loop dispatch} helpers and \llvmpr{110001}{user-defined mapper} code generation into OpenMPIRBuilder. Co-authored the \llvmpr{80343}{GPU reduction migration} with Jan~Leyonberg, who \llvmpr{133310}{reused it for MLIR teams reductions} in 2025.}
 
 \project{Sep 2024}{Mapping Arrays with Runtime Bounds}{}{%
   Used \llvmpr{107247}{runtime bounds} to map Fortran arrays of unknown size during LLVM lowering.}

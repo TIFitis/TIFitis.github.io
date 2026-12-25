@@ -15,20 +15,24 @@
 \setmainfont{Roboto-Regular}[
   Path=fonts/, Extension=.ttf, Ligatures=TeX,
   BoldFont=RobotoCondensed-Bold, ItalicFont=Roboto-LightItalic]
-\newfontfamily\thinfont{Roboto-Thin}[Path=fonts/,Extension=.ttf]
+\newfontfamily\namefont{Roboto-Light}[Path=fonts/,Extension=.ttf]
 
-\definecolor{banner}{HTML}{303944}
-\definecolor{ink}{HTML}{202C3B}
-\definecolor{body}{HTML}{242F3B}
-\definecolor{meta}{HTML}{203246}
-\definecolor{link}{HTML}{063E73}
-\definecolor{line}{HTML}{CBD6DD}
-\definecolor{blue}{HTML}{005468}
-\definecolor{rose}{HTML}{B1295A}
-\definecolor{orange}{HTML}{A94F0B}
-\definecolor{green}{HTML}{207254}
+% Keep the light tints on large areas and use darker shades for text.
+\definecolor{banner}{HTML}{C0D7F6}
+\definecolor{rail}{HTML}{EAF1FB}
+\definecolor{line}{HTML}{B6CBE6}
+\definecolor{ink}{HTML}{192A40}
+\definecolor{body}{HTML}{1C2938}
+\definecolor{meta}{HTML}{1F3551}
+\definecolor{link}{HTML}{08417C}
+\definecolor{blue}{HTML}{24536B}
+\definecolor{rose}{HTML}{873754}
+\definecolor{orange}{HTML}{87421F}
+\definecolor{green}{HTML}{1D5749}
 \ifcvprint
   \colorlet{banner}{white}
+  \colorlet{rail}{white}
+  \colorlet{line}{black!15}
   \colorlet{ink}{black}
   \colorlet{body}{black}
   \colorlet{link}{black}
@@ -66,12 +70,12 @@
   \AddToShipoutPictureBG*{\AtPageUpperLeft{%
     \put(0,-\LenToUnit{19mm}){\color{banner}\rule{\paperwidth}{19mm}}%
     \put(0,-\LenToUnit{13.2mm}){\makebox[\paperwidth][c]{%
-      \ifcvprint\color{ink}\else\color{white}\fi
-      \fontsize{34pt}{40pt}\selectfont{\thinfont #1}#2}}%
+      \color{ink}\fontsize{34pt}{40pt}\selectfont{\namefont #1}#2}}%
   }}%
 }
 \newcommand{\divider}[2]{%
   \AddToShipoutPictureBG*{\AtPageUpperLeft{%
+    \put(0,-\LenToUnit{#2}){\color{rail}\rule{53mm}{\dimexpr#2-#1\relax}}%
     \put(\LenToUnit{53mm},-\LenToUnit{#2}){\color{line}\rule{.55pt}{\dimexpr#2-#1\relax}}%
   }}%
 }
@@ -91,8 +95,9 @@
 % Keep the original three-letter accent in each heading.
 \newcommand{\cvsection}[3]{%
   \par\stepcounter{section}\pdfbookmark[1]{#2#3}{sec.\thesection}%
-  {\fontsize{17.6pt}{20pt}\selectfont\bfseries\color{ink}{\color{#1}#2}#3\par}%
-  \nobreak\vspace{5pt}}
+  {\fontsize{17.6pt}{20pt}\selectfont\bfseries\color{ink}{\color{#1}#2}#3%
+    \enspace{\color{#1!25}\leaders\hrule height 5.8pt depth -4.3pt\hfill}\par}%
+  \nobreak\vspace{8.5pt}\nointerlineskip}
 \newcommand{\cvtitle}[1]{{\fontsize{11.8pt}{14pt}\selectfont\bfseries\color{ink}#1}}
 \newcommand{\meta}[1]{\hfill{\cvmeta #1}}
 \newcommand{\cvrow}[2]{%
@@ -104,7 +109,7 @@
     \raggedright\cvbody\rule{0pt}{9.4pt}#2%
   \end{minipage}\par}
 \newlength{\projectgap}
-\setlength{\projectgap}{9.6pt}
+\setlength{\projectgap}{7.5pt}
 \newcommand{\project}[4]{%
   \cvrow{#1}{\cvtitle{#2}\meta{#3}\par #4}\vspace{\projectgap}}
 \newcommand{\continuation}{%
@@ -112,7 +117,7 @@
   \setlength{\datewidth}{\dimexpr\railwidth+\railgap\relax}%
   \setlength{\dategap}{\railgap}%
   \setlength{\projectgap}{6.25pt}%
-  \divider{12mm}{280mm}%
+  \divider{0mm}{280mm}%
   \noindent\hspace*{\datewidth}\begin{minipage}[t]{\dimexpr\linewidth-\datewidth\relax}
     \cvsection{green}{Sel}{ected Technical Work (continued)}%
   \end{minipage}\par}
