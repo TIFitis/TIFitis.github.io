@@ -41,6 +41,12 @@
   \colorlet{rose}{black}
   \colorlet{orange}{black}
   \colorlet{green}{black}
+\else
+  % Soften the three-letter accents independently of the heading rules.
+  \colorlet{blueAccent}{blue}
+  \definecolor{roseAccent}{HTML}{B66B87}
+  \definecolor{orangeAccent}{HTML}{B47250}
+  \definecolor{greenAccent}{HTML}{518D7C}
 \fi
 \hypersetup{
   pdftitle={CV | Akash Banerjee},pdfauthor={Akash Banerjee},
@@ -95,7 +101,7 @@
 % Keep the original three-letter accent in each heading.
 \newcommand{\cvsection}[3]{%
   \par\stepcounter{section}\pdfbookmark[1]{#2#3}{sec.\thesection}%
-  {\fontsize{17.6pt}{20pt}\selectfont\bfseries\color{ink}{\color{#1}#2}#3%
+  {\fontsize{17.6pt}{20pt}\selectfont\bfseries\color{ink}{\ifcvprint\else\color{#1Accent}\fi#2}#3%
     \enspace{\color{#1!25}\leaders\hrule height 5.8pt depth -4.3pt\hfill}\par}%
   \nobreak\vspace{8.5pt}\nointerlineskip}
 \newcommand{\cvtitle}[1]{{\fontsize{11.8pt}{14pt}\selectfont\bfseries\color{ink}#1}}
