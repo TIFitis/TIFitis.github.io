@@ -291,33 +291,25 @@ if ("IntersectionObserver" in window && entranceMotion.matches) {
   });
 }
 
-// Stagger only siblings entering together. An item reached separately on a
-// small screen should never wait for siblings that are already offscreen.
+// The timeline and papers have their own visibility checks below.
 if ("IntersectionObserver" in window && entranceMotion.matches) {
   const elements = document.querySelectorAll(`
     .hero > *, section > h2, .experience li, .publication-card,
     .project-heading, .contact > *, .footer
   `);
   const observer = new IntersectionObserver(entries => {
-    const counts = new Map();
     for (const { target, isIntersecting } of entries) {
       if (!isIntersecting || !target.classList.contains("approaching")) continue;
       observer.unobserve(target);
       target.classList.remove("approaching");
       if (!entranceMotion.matches || target.matches(":focus-within")) continue;
-      if (target.matches(".publication-card")) {
-        const parent = target.parentElement;
-        const index = counts.get(parent) || 0;
-        counts.set(parent, index + 1);
-        target.style.setProperty("--order", index);
-      }
       target.classList.add("entering");
     }
   }, { rootMargin: "0px 0px -32px" });
 
   elements.forEach(element => {
     element.classList.add("approaching");
-    if (!element.matches(".experience li")) observer.observe(element);
+    if (!element.matches(".experience li, .publication-card")) observer.observe(element);
   });
 
   // Wait for scrolling and for the whole list to clear the bottom edge.
@@ -325,6 +317,7 @@ if ("IntersectionObserver" in window && entranceMotion.matches) {
   const timeline = document.querySelector(".experience ol");
   const timelineLink = document.querySelector('#navigation a[href="#experience"]');
   const pending = new Set(timeline.children);
+  let nextEntryAt = 0;
 
   function stopWatchingTimeline() {
     window.removeEventListener("scroll", checkTimeline);
@@ -362,7 +355,7 @@ if ("IntersectionObserver" in window && entranceMotion.matches) {
     }
     if (fits && !inside(list)) return;
 
-    let order = 0;
+    const now = performance.now();
     for (const item of pending) {
       const box = fits ? list : item.getBoundingClientRect();
       const tooTall = box.height > room - 2 * inset;
@@ -370,7 +363,10 @@ if ("IntersectionObserver" in window && entranceMotion.matches) {
       pending.delete(item);
       item.classList.remove("approaching");
       if (tooTall || box.top < top) continue;
-      item.style.setProperty("--order", order++);
+      // Leave a beat after each 560ms reveal, even across separate scroll events.
+      const start = Math.max(now, nextEntryAt);
+      item.style.setProperty("--delay", (start - now) + "ms");
+      nextEntryAt = start + 660;
       item.classList.add("entering");
     }
     if (!pending.size) stopWatchingTimeline();
@@ -383,10 +379,46 @@ if ("IntersectionObserver" in window && entranceMotion.matches) {
   if (location.hash === "#experience") skipTimeline();
   else checkTimeline();
 
+  const papers = new Set(document.querySelectorAll(".publication-card"));
+  const skills = document.querySelector(".skills-grid");
+
+  function checkPapers() {
+    const top = header.getBoundingClientRect().bottom;
+    const room = innerHeight - top;
+    // Wait for Skills only while a significant part of the graph is visible.
+    const watchingSkills = skills.classList.contains("graph-active") &&
+      skills.getBoundingClientRect().bottom > top + room * .25;
+    let delay = 0;
+    for (const paper of papers) {
+      const box = paper.getBoundingClientRect();
+      if (!entranceMotion.matches || room < 320 || box.top < top ||
+          !paper.classList.contains("approaching")) {
+        finishEntrance(paper);
+      } else {
+        // Wait for most of the paper, or half the reading area on a short screen.
+        if (watchingSkills || innerHeight - box.top < Math.min(box.height * .75, room * .52)) continue;
+        paper.style.setProperty("--delay", delay + "ms");
+        paper.classList.replace("approaching", "entering");
+        delay += 300;
+      }
+      papers.delete(paper);
+    }
+    if (!papers.size) {
+      window.removeEventListener("scroll", checkPapers);
+      window.removeEventListener("resize", checkPapers);
+      skills.removeEventListener("skillssettled", checkPapers);
+    }
+  }
+
+  window.addEventListener("scroll", checkPapers, { passive: true });
+  window.addEventListener("resize", checkPapers);
+  skills.addEventListener("skillssettled", checkPapers);
+  checkPapers();
+
   function finishEntrance(element) {
     observer.unobserve(element);
     element.classList.remove("approaching", "entering");
-    element.style.removeProperty("--order");
+    element.style.removeProperty("--delay");
   }
 
   document.addEventListener("animationend", event => {
@@ -401,6 +433,7 @@ if ("IntersectionObserver" in window && entranceMotion.matches) {
   entranceMotion.addEventListener("change", () => {
     if (!entranceMotion.matches) {
       skipTimeline();
+      checkPapers();
       elements.forEach(finishEntrance);
     }
   });
@@ -491,6 +524,7 @@ function showSkillsGraph(grid, sceneHeight) {
     entranceMotion.removeEventListener("change", finish);
     grid.removeEventListener("focusin", finish);
     document.removeEventListener("visibilitychange", finish);
+    grid.dispatchEvent(new Event("skillssettled"));
   }
   window.addEventListener("resize", finish);
   entranceMotion.addEventListener("change", finish);

@@ -1033,13 +1033,12 @@ a[target="_blank"]:not(.button, .social-icons a)::after {
 
   /* Draw each stretch of the line as its marker lands. */
   .experience li.entering {
-    --delay: calc(var(--order) * 185ms);
-    animation: milestone 820ms var(--delay) backwards;
+    animation: milestone 560ms var(--delay) backwards;
   }
 
   .experience li.entering::before {
     z-index: 1;
-    animation: mark-point 690ms var(--delay) backwards;
+    animation: mark-point 520ms var(--delay) backwards;
   }
 
   .experience li.entering::after {
@@ -1051,11 +1050,11 @@ a[target="_blank"]:not(.button, .social-icons a)::after {
     height: 2px;
     background: #3576bb;
     transform-origin: top left;
-    animation: draw-line 590ms calc(var(--delay) + 60ms) both;
+    animation: draw-line 460ms calc(var(--delay) + 60ms) both;
   }
 
   .experience li.entering > div {
-    animation: drop-entry 680ms calc(var(--delay) + 90ms) backwards;
+    animation: drop-entry 460ms calc(var(--delay) + 60ms) backwards;
   }
 
   @media (max-width: 55em) {
@@ -1072,11 +1071,11 @@ a[target="_blank"]:not(.button, .social-icons a)::after {
 
   /* A folded page corner opens as the paper's title and citation appear. */
   .publication-card.entering:not(:focus-within) {
-    --delay: calc(var(--order) * 220ms);
+    --paper-duration: 1650ms;
     --fold: min(4.5rem, var(--panel-padding) * 1.85);
     position: relative;
     transform-origin: left center;
-    animation: open-paper 1150ms var(--ease-out) var(--delay) backwards;
+    animation: open-paper var(--paper-duration) ease-in-out var(--delay) backwards;
   }
 
   .publication-card.entering::after {
@@ -1091,16 +1090,16 @@ a[target="_blank"]:not(.button, .social-icons a)::after {
     clip-path: polygon(0 0, 100% 100%, 0 100%);
     transform-origin: top right;
     pointer-events: none;
-    animation: unfold-corner 1150ms var(--ease-out) var(--delay) both;
+    animation: unfold-corner var(--paper-duration) ease-in-out var(--delay) both;
   }
 
   .publication-card.entering > :not(.venue) {
-    animation: print-line 490ms var(--ease-out) calc(var(--delay) + var(--line, 120ms)) backwards;
+    animation: print-line 640ms var(--ease-out) calc(var(--delay) + var(--line, 180ms)) backwards;
   }
 
-  .publication-card h3 + p { --line: 205ms; }
-  .publication-card p + p { --line: 290ms; }
-  .publication-card a { --line: 375ms; }
+  .publication-card h3 + p { --line: 330ms; }
+  .publication-card p + p { --line: 480ms; }
+  .publication-card a { --line: 630ms; }
 }
 
 @keyframes milestone {
@@ -1127,7 +1126,7 @@ a[target="_blank"]:not(.button, .social-icons a)::after {
 }
 
 @keyframes open-paper {
-  0% { opacity: 0; transform: perspective(75rem) rotateY(-14deg) translateY(1rem); }
+  0% { opacity: 0; transform: perspective(75rem) rotateY(14deg) translateY(1rem); }
   0%, 36% { clip-path: polygon(0 0, calc(100% - var(--fold)) 0, 100% var(--fold), 100% 100%, 0 100%); }
   32% { opacity: 1; }
   70% { transform: none; }
