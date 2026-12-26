@@ -195,6 +195,20 @@ main:focus {
   fill-opacity: .15;
 }
 
+/* One character wide at rest so the placement check uses the actual font. */
+.dot-snippet {
+  position: absolute;
+  box-sizing: content-box;
+  width: 1ch;
+  height: 1.4em;
+  opacity: 0;
+  overflow: hidden;
+  white-space: pre;
+  font: .9375rem/1.4 ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  font-variant-ligatures: none;
+  color: #486686;
+}
+
 main > section, .footer {
   width: var(--page);
   margin-inline: auto;
@@ -1003,6 +1017,12 @@ a[target="_blank"]:not(.button, .social-icons a)::after {
     animation: ripple 1.1s ease-out both;
   }
 
+  .dot-snippet.typing {
+    width: calc(var(--letters) * 1ch);
+    border-right: 1.5px solid var(--blue);
+    animation: type .85s steps(var(--letters)) both, snippet-fade 2.4s ease-out both;
+  }
+
   .menu-toggle[aria-expanded="true"] + #navigation,
   #simba-photo[open], .sources[open] ul {
     animation: unfold .28s var(--ease-out);
@@ -1381,6 +1401,11 @@ a[target="_blank"]:not(.button, .social-icons a)::after {
   from { transform: scale(.24); opacity: 0; }
   25% { opacity: .45; }
   to { transform: scale(1); opacity: 0; }
+}
+
+@keyframes snippet-fade {
+  0%, 100% { opacity: 0; }
+  10%, 74% { opacity: 1; }
 }
 
 @keyframes type {

@@ -13,22 +13,27 @@
   \begingroup\fontsize{10.4pt}{16pt}\selectfont
   \href{https://akashb.me/}{akashb.me}\\
   \href{mailto:akash@akashb.me}{akash@akashb.me}\\
-  \href{https://github.com/TIFitis}{GitHub}\\
-  \href{https://www.linkedin.com/in/akashbanerjeeab/}{LinkedIn}\par\endgroup
+  \href{https://github.com/TIFitis}{\githubicon GitHub}\quad
+  \href{https://www.linkedin.com/in/akashbanerjeeab/}{\linkedinicon LinkedIn}\par\endgroup
   \par\vspace{15pt}
   \sideheading{Core Stack}
-  \skill{Languages}{C++17/20, C, Python\\Compiler development for Fortran}
-  \vspace{9pt}
-  \skill{Compiler infrastructure}{LLVM, MLIR, Flang\\FIR, LLVM IR\\OpenMP\\OpenMPIRBuilder}
-  \vspace{9pt}
-  \skill{Systems}{Linux/UNIX\\AMDGPU offload\\ROCm runtime interfaces\\Host/device data movement}
-  \vspace{9pt}
-  \skill{Engineering}{Low-level debugging\\Generated-code correctness\\Memory lifetime\\ABI and IR lowering\\Regression testing\\CI/CD, Git\\GDB, LLDB}
-  \vspace{15pt}
+  \skill{Languages}{C++17/20, C, Python}
+  \vspace{11pt}
+  \skill{Compiler development}{Fortran (Flang)\\LLVM, MLIR, FIR\\LLVM IR, OpenMP dialect\\ABI and IR lowering}
+  \vspace{3pt}
+  Early work on OpenMP\\in the CIR dialect\par
+  \vspace{11pt}
+  \skill{GPU offload}{OpenMP, AMDGPU\\OpenMPIRBuilder\\ROCm runtime interfaces\\Host--device transfers}
+  \vspace{11pt}
+  \skill{Engineering}{Low-level debugging\\Codegen correctness\\Memory lifetime\\Regression testing}
+  \vspace{11pt}
+  \skill{Systems and tools}{Linux/UNIX, CI/CD\\Git, GDB, LLDB}
+  \vspace{18pt}
   \sideheading{Education}
-  \skill{M.Tech.}{Computer Science and Engineering\\IIT Hyderabad\\2018--2021\\9.50/10 CGPA}
-  \vspace{9pt}
-  \skill{B.Tech.}{Computer Science and Engineering\\RERF, Kolkata\\2013--2017\\8.37/10 CGPA}
+  \vspace{4pt}
+  \degree{M.Tech.}{2018--2021}{IIT Hyderabad}{Computer Science\\and Engineering}{9.50/10 CGPA}
+  \vspace{15pt}
+  \degree{B.Tech.}{2013--2017}{RERF, Kolkata}{Computer Science\\and Engineering}{8.37/10 CGPA}
 \end{aside}%
 \begin{maincolumn}
   \cvsection{blue}{Pro}{file}
@@ -36,10 +41,11 @@
   \par\vspace{8pt}
 
   \cvsection{rose}{Exp}{erience}
-  \cvrow{2026--Present}{\cvtitle{Member of Technical Staff} at \href{https://www.amd.com/en}{AMD}\meta{Cambridge, UK}}
+  \cvrow{2026--Present}{\cvtitle{Member of Technical Staff} at \href{https://www.amd.com/en}{AMD}\meta{Cambridge, UK}\par
+    In Flang, combined eligible scalar updates to Fortran derived types into one AMDGPU transfer instead of one per field.}
   \vspace{4pt}
   \cvrow{2022--2026}{\cvtitle{Senior Compiler Engineer} at \href{https://www.amd.com/en}{AMD}\meta{Cambridge, UK}\par
-    Developed OpenMP lowering and runtime calls in LLVM and added regression tests. Received multiple \textbf{AMD Spotlight Awards} and an \textbf{AMD~Executive~Award}.}
+    Built OpenMP lowering, runtime calls and regression tests in LLVM. Received multiple \textbf{AMD Spotlight Awards} and an \textbf{AMD~Executive~Award}.}
   \vspace{7pt}
   \cvrow{2021--2022}{\cvtitle{Graphics Compiler Engineer}\meta{Kings Langley, UK}\par
     \href{https://imaginationtech.com/}{Imagination Technologies}\par
@@ -95,8 +101,9 @@
 \project{Nov 2022}{Shared OpenMP Infrastructure}{}{%
   Moved \llvmcommit{a3463a9f5cb0880357fd3e4c47ed4c2b09f0e6fc}{offload metadata loading} to OpenMPIRBuilder and reused its \llvmcommit{87f652d31f6dcb493e4e3290d694e52c092cecb1}{variable helper}.}
 
-\project{2019--2022}{LL2GB (LLVM2GOTO)}{\href{https://github.com/TIFitis/llvm2goto}{Earlier work by Rasika Sapate · Guidance from Dr Saurabh Joshi}}{%
-  Extended the LLVM IR to CPROVER GOTO translator for CBMC with \href{https://github.com/TIFitis/llvm2goto/commit/3094f86cd66801999f7326b2670a59bd175fee20}{symbol utilities}, \href{https://github.com/TIFitis/llvm2goto/commit/5820ea683d7abc0f228fd141c3b221957b993f42}{switches and function pointers}. Updated it for \href{https://github.com/sbjoshi/llvm2goto/pull/45}{LLVM 14 and CBMC 5.54}.}
+\earlierprojects
+\project{\groupdate{Compilers}{2019--2022}}{LLVM2GOTO}{Guidance from Dr Saurabh Joshi\quad\href{https://github.com/TIFitis/llvm2goto}{Project source}}{%
+  Built a translator from LLVM IR to CPROVER GOTO for CBMC with \href{https://github.com/TIFitis/llvm2goto/commit/3094f86cd66801999f7326b2670a59bd175fee20}{symbol utilities}, \href{https://github.com/TIFitis/llvm2goto/commit/5820ea683d7abc0f228fd141c3b221957b993f42}{switches and function pointers}. Updated it for \href{https://github.com/sbjoshi/llvm2goto/pull/45}{LLVM 14 and CBMC 5.54}.}
 
 \project{Jun 2021}{Proteus: Polymorphic Compilation}{M.Tech. thesis, IIT Hyderabad}{%
   Built a tool using polymorphic compilation and execution to mitigate a class of side-channel attacks. Studied the trade-off between security and runtime overhead.}
@@ -105,19 +112,19 @@
   {\href{https://github.com/TIFitis/BPI--llvm}{BPI source}\quad\href{https://llvm.org/devmtg/2020-04/talks.html\#Poster_89}{EuroLLVM poster}}
   {Extended LLVM's Branch Probability Information pass with alias analysis for pointer comparisons and checks for repeated loads. Reported an average speed-up of 1.07×.}
 
-\project{Oct 2019}{Pinaka: Loop Acceleration}
-  {\href{https://github.com/TIFitis/loop_acceleration}{Pinaka source}\quad\href{https://sv-comp.sosy-lab.org/2020/results/results-verified/}{SV-COMP results}}
-  {Accelerated polynomial loops in Pinaka to find counterexamples in C programs.}
-
 \project{Aug 2019}{COOL Compiler}{Advanced Compiler Design}
   {Implemented a compiler that translates COOL programs into LLVM IR.}
+
+\project{\groupdate{Verification}{Oct 2019}}{Pinaka: Loop Acceleration}
+  {\href{https://github.com/TIFitis/loop_acceleration}{Pinaka source}\quad\href{https://sv-comp.sosy-lab.org/2020/results/results-verified/}{SV-COMP results}}
+  {Accelerated polynomial loops in Pinaka to find counterexamples in C programs.}
 
 \project{Mar 2019}{SAT Solvers}{\href{https://github.com/TIFitis/constraint-programming}{SAT solver source}}
   {Built DPLL, CDCL and MaxSAT with MOMS, lazy structures and watched literals.}
 
 \project{Nov 2018}{Thin Slicing in GOTO}{}{Implemented thin slicing in CBMC-GOTO to isolate code relevant to a bug.}
 
-\project{Nov 2018}{Hybrid Mutual Exclusion}{\href{https://github.com/TIFitis/Distributed-Computing}{Algorithm source}}
+\project{\groupdate{Systems}{Nov 2018}}{Hybrid Mutual Exclusion}{\href{https://github.com/TIFitis/Distributed-Computing}{Algorithm source}}
   {Chose Raymond’s or Maekawa’s algorithm based on load, latency and throughput.}
 
 \project{Oct 2018}{Bitcoin Wallet}{\href{https://github.com/TIFitis/BTC-Project}{Wallet source}}

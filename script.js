@@ -105,11 +105,30 @@ const points = [...pattern.children].map((dot) => [dot.cx.baseVal.value, dot.cy.
 const tileWidth = pattern.width.baseVal.value;
 const tileHeight = pattern.height.baseVal.value;
 const content = document.querySelectorAll(".navbar, .intro, .profile-photo, main > section:not(.hero), .footer");
-const canHover = window.matchMedia("(hover: hover) and (pointer: fine) and (forced-colors: none)");
+const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+const forcedColors = window.matchMedia("(forced-colors: active)");
 const ripples = document.querySelector(".ripples");
+const snippet = document.querySelector(".dot-snippet");
+const samples = [
+  "$ clang -O2 x.c", "$ flang -c x.f90", "$ mlir-opt", "$ llvm-as",
+  "ret i32 0", "!$omp target", "std::move(x)", "$ opt -O3", "$ llc", "$ opt"
+];
+let lastSample;
+let snippetBox;
+let tap;
+let nextSnippetAt = 0;
 let nextRippleAt = 0;
 
+function clearSnippet() {
+  if (!snippetBox) return;
+  snippet.classList.remove("typing");
+  snippet.textContent = "";
+  snippetBox = null;
+}
+
 function clearBackground() {
+  tap = null;
+  clearSnippet();
   if (ripples.childElementCount) ripples.replaceChildren();
 }
 
@@ -139,7 +158,7 @@ function ripple(blocks, x, y, delay) {
 ripples.addEventListener("animationend", event => event.target.remove());
 
 function openingRipple() {
-  if (reducedMotion.matches || !canHover.matches) return;
+  if (reducedMotion.matches || forcedColors.matches || !canHover.matches) return;
   const blocks = occupiedSpace();
   for (const [x, y] of points) {
     for (let left = x; left < innerWidth; left += tileWidth) {
@@ -151,38 +170,112 @@ function openingRipple() {
   }
 }
 
-function reactToPointer(event) {
-  if (event.pointerType !== "mouse" || event.buttons || photo.open || document.activeElement?.matches("input, textarea")) return;
-  if (event.target.closest(".navbar, a, button, summary, input, textarea")) return;
-  const now = performance.now();
-  if (now < nextRippleAt) return;
-  nextRippleAt = now + 100;
+// Reserve the full line before typing. Try both sides of the dot and shorter
+// samples in tight gutters.
+function placeSnippet(blocks, x, y) {
+  const { width: ch, height } = snippet.getBoundingClientRect();
+  const choices = samples.filter(text => text !== lastSample);
+  const avoid = [...blocks, { left: x - 8, right: x + 8, top: y - 8, bottom: y + 8 }];
+  while (choices.length) {
+    const [text] = choices.splice(Math.floor(Math.random() * choices.length), 1);
+    const width = Math.ceil(ch * text.length) + 3;
+    for (const top of [y - height - 18, y + 18, y - height / 2]) {
+      for (const start of [x - width / 2, x + 18, x - width - 18]) {
+        const left = Math.max(10, Math.min(start, innerWidth - width - 10));
+        if (fits(avoid, left, top, width, height)) {
+          return { text, left, top, right: left + width, bottom: top + height };
+        }
+      }
+    }
+  }
+}
 
-  // Only dots react outside the cards. All commands live inside their terminals.
-  const blocks = occupiedSpace();
+function typeNearDot(blocks, dot) {
+  snippetBox = placeSnippet(blocks, dot.left, dot.top);
+  if (!snippetBox) return;
+  // Keep the opening wave and any earlier rings out of the type.
+  for (const ring of [...ripples.children]) {
+    const r = ring.r.baseVal.value;
+    if (!fits([snippetBox], ring.cx.baseVal.value - r, ring.cy.baseVal.value - r, 2 * r, 2 * r)) ring.remove();
+  }
+  const { text, left, top } = snippetBox;
+  snippet.style.left = left + "px";
+  snippet.style.top = top + "px";
+  snippet.style.setProperty("--letters", text.length);
+  snippet.textContent = text;
+  snippet.classList.add("typing");
+  lastSample = text;
+  nextSnippetAt = performance.now() + 4000;
+}
+
+snippet.addEventListener("animationend", event => {
+  if (event.animationName === "snippet-fade") clearSnippet();
+});
+
+function canReact(event) {
+  return !reducedMotion.matches && !forcedColors.matches && !photo.open && menu.getAttribute("aria-expanded") !== "true" &&
+    !document.activeElement?.matches("input, textarea, [contenteditable]") &&
+    !event.target.closest(".navbar, a, button, summary, form, dialog, [contenteditable]");
+}
+
+function reactToPointer(event) {
+  if (!canReact(event)) return;
+  const mouse = event.pointerType === "mouse";
+  const now = performance.now();
+  const canType = !snippetBox && (!mouse || now >= nextSnippetAt);
+  if (!canType && now < nextRippleAt) return;
+
+  const nearby = [];
   for (const [x, y] of points) {
     const left = x + Math.round((event.clientX - x) / tileWidth) * tileWidth;
     const top = y + Math.round((event.clientY - y) / tileHeight) * tileHeight;
     const distance = Math.hypot(event.clientX - left, event.clientY - top);
-    if (distance <= 110) ripple(blocks, left, top, distance * 1.4);
+    if (distance <= 110) nearby.push({ left, top, distance });
   }
+  const radius = mouse ? 24 : 44;
+  if (mouse && now < nextRippleAt && !nearby.some(dot => dot.distance <= radius)) return;
+  const blocks = occupiedSpace();
+  if (!mouse && !fits(blocks, event.clientX, event.clientY, 0, 0)) return;
+  if (canType) {
+    const dot = nearby.sort((a, b) => a.distance - b.distance).find(point =>
+      point.distance <= radius && fits(blocks, point.left, point.top, 0, 0));
+    if (dot) typeNearDot(blocks, dot);
+  }
+  if (snippetBox) blocks.push(snippetBox);
+  for (const dot of nearby) ripple(blocks, dot.left, dot.top, dot.distance * 1.4);
+  nextRippleAt = now + 100;
 }
 
-function updateMotion() {
-  if (canHover.matches && !reducedMotion.matches) {
-    window.addEventListener("pointermove", reactToPointer);
-  } else {
-    window.removeEventListener("pointermove", reactToPointer);
-    clearBackground();
+// Use the actual pointer on hybrid devices. Only a completed single tap
+// should type. Leave scrolling, pinching, selection and links to the browser.
+window.addEventListener("pointerdown", event => {
+  clearBackground();
+  if (event.isPrimary && event.pointerType !== "mouse" && event.button === 0 && canReact(event)) {
+    tap = { id: event.pointerId, x: event.clientX, y: event.clientY, start: event.timeStamp };
   }
+}, { passive: true });
+
+function nearTap(event) {
+  return tap && tap.id === event.pointerId && Math.hypot(event.clientX - tap.x, event.clientY - tap.y) <= 12;
 }
 
+window.addEventListener("pointermove", event => {
+  if (event.pointerType === "mouse") {
+    if (!event.buttons && !tap) reactToPointer(event);
+  } else if (!nearTap(event)) {
+    tap = null;
+  }
+}, { passive: true });
+window.addEventListener("pointerup", event => {
+  if (nearTap(event) && event.timeStamp - tap.start < 550) reactToPointer(event);
+  tap = null;
+}, { passive: true });
+window.addEventListener("pointercancel", clearBackground);
 window.addEventListener("blur", clearBackground);
 window.addEventListener("keydown", clearBackground);
-window.addEventListener("pointerdown", clearBackground);
-reducedMotion.addEventListener("change", updateMotion);
-canHover.addEventListener("change", updateMotion);
-updateMotion();
+document.addEventListener("visibilitychange", clearBackground);
+reducedMotion.addEventListener("change", clearBackground);
+forcedColors.addEventListener("change", clearBackground);
 
 const links = [...document.querySelectorAll("#navigation a")];
 const sections = links.map((link) => document.querySelector(link.hash));
